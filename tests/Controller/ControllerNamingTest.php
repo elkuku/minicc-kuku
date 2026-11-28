@@ -6,8 +6,8 @@ namespace App\Tests\Controller;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
-use Symfony\Bundle\FrameworkBundle\Routing\DelegatingLoader;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Routing\Loader\DelegatingLoader;
 
 final class ControllerNamingTest extends KernelTestCase
 {
