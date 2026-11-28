@@ -155,7 +155,8 @@ final class PaymentMethodControllerTest extends WebTestCase
             '_token' => 'invalid-token',
         ]);
 
-        self::assertResponseRedirects('/login');
+        // Since Symfony 8.2 an invalid #[IsCsrfTokenValid] token is a forbidden request, not an authentication failure.
+        self::assertResponseStatusCodeSame(403);
 
         /** @var PaymentMethodRepository $paymentMethodRepository */
         $paymentMethodRepository = self::getContainer()->get(PaymentMethodRepository::class);
