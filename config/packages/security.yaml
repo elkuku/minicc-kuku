@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
@@ -19,6 +20,8 @@ security:
             switch_user:
                 target_route: welcome
             user_checker: App\Security\AppUserChecker
+            # Re-check the user on every request, so an account disabled mid-session is logged out.
+            user_checker_on_refresh: true
 
             entry_point: App\Security\LoginFormAuthenticator
 
@@ -45,14 +48,3 @@ security:
         ROLE_ADMIN: [ ROLE_ALLOWED_TO_SWITCH, ROLE_CASHIER ]
     #        ROLE_SUPER_ADMIN: [ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
     expose_security_errors: !php/const Symfony\Component\Security\Http\Authentication\ExposeSecurityLevel::All
-
-when@test:
-    security:
-        password_hashers:
-            # Password hashers are resource-intensive by design to ensure security.
-            # In tests, it's safe to reduce their cost to improve performance.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon
