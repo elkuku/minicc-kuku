@@ -548,12 +548,12 @@
         "version": "v6.0.2"
     },
     "symfony/sendgrid-mailer": {
-        "version": "8.0",
+        "version": "8.2",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
-            "version": "4.4",
-            "ref": "1caff9467bfc5c7f68503aa9eba9dc762a30ae21"
+            "version": "8.2",
+            "ref": "7b42cc7d266fe3900fc3ce70929da7fa2c802e48"
         }
     },
     "symfony/serializer": {
