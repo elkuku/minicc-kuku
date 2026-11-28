@@ -18,6 +18,8 @@ try {
         ])
         ->withSkip([
             __DIR__.'/src/Service/PhpXlsxGenerator.php',
+            // Generated migrations that already ran: keep them as they are.
+            __DIR__.'/src/Migrations',
             __DIR__.'/tests/bootstrap.php',
             Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector::class,
             // 'routing.loader' has no public class-name alias in the container
