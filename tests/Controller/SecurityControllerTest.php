@@ -63,4 +63,21 @@ final class SecurityControllerTest extends WebTestCase
 
         self::assertResponseRedirects();
     }
+
+    public function testLogoutWithGetIsNotAllowed(): void
+    {
+        $client = self::createClient();
+        /** @var UserRepository $userRepository */
+        $userRepository = self::getContainer()->get(UserRepository::class);
+        $user = $userRepository->findOneBy(['email' => 'user1@example.com']);
+        $this->assertInstanceOf(User::class, $user);
+        $client->loginUser($user);
+
+        $client->request(Request::METHOD_GET, '/logout');
+        self::assertResponseStatusCodeSame(405);
+
+        // A link or a prefetch must not end the session: the logout form is still shown.
+        $client->request(Request::METHOD_GET, '/');
+        self::assertSelectorExists('form[action="/logout"]');
+    }
 }

@@ -23,7 +23,7 @@ security:
             # Re-check the user on every request, so an account disabled mid-session is logged out.
             user_checker_on_refresh: true
 
-            entry_point: App\Security\LoginFormAuthenticator
+            entry_point_path: login
 
             custom_authenticators:
                 - App\Security\LoginFormAuthenticator
@@ -34,13 +34,11 @@ security:
                 check_path: login
 
             logout:
-                path: /logout
-                target: /
+                # The POST-only route of SecurityController::logout(), so a link or a prefetch can't log out.
+                path: logout
                 enable_csrf: true
 
             remember_me:
-                secret: '%kernel.secret%'
-                path: /
                 always_remember_me: true
                 name: KUKUREMEMBERME
 
