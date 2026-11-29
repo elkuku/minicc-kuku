@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @method User|null find($id, $lockMode = null, $lockVersion = null)
@@ -30,7 +31,7 @@ class UserRepository extends ServiceEntityRepository
      */
     public function getSortedByStore(): array
     {
-        $users = $this->findActiveUsers();
+        $users = $this->findByWithStores(['role' => 'ROLE_USER', 'isActive' => 1], ['name' => SortDirection::Ascending]);
 
         usort(
             $users,
@@ -51,6 +52,35 @@ class UserRepository extends ServiceEntityRepository
         );
 
         return $users;
+    }
+
+    /**
+     * Like findBy(), but loads the stores of each user in the same query.
+     *
+     * @param array<string, mixed>         $criteria field name => value
+     * @param array<string, SortDirection> $orderBy  field name => direction
+     *
+     * @return User[]
+     */
+    public function findByWithStores(array $criteria, array $orderBy = []): array
+    {
+        $query = $this->createQueryBuilder('u')
+            ->leftJoin('u.stores', 's')
+            ->addSelect('s');
+
+        foreach ($criteria as $field => $value) {
+            $query->andWhere(sprintf('u.%s = :%s', $field, $field))
+                ->setParameter($field, $value);
+        }
+
+        foreach ($orderBy as $field => $direction) {
+            $query->addOrderBy('u.'.$field, $direction);
+        }
+
+        /** @var User[] $result */
+        $result = $query->getQuery()->getResult();
+
+        return $result;
     }
 
     /**

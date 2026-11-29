@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Store;
 use App\Repository\StoreRepository;
 use App\Repository\TransactionRepository;
 use App\Service\ChartBuilderService;
@@ -34,8 +35,13 @@ class Welcome extends BaseController
             'balances' => [],
         ];
         if ($user) {
-            foreach ($this->storeRepository->getActive() as $store) {
-                $balance = $this->transactionRepository->getSaldo($store);
+            $stores = $this->storeRepository->getActive();
+            $saldos = $this->transactionRepository->getSaldosByStores(
+                array_map(static fn (Store $store): int => (int) $store->getId(), $stores)
+            );
+
+            foreach ($stores as $store) {
+                $balance = $saldos[(int) $store->getId()];
                 $chartData['headers'][] = 'Local '.$store->getId();
                 $valAlq = $this->taxService->addTax($store->getValAlq());
 

@@ -48,7 +48,11 @@ class DepositRepository extends ServiceEntityRepository
      */
     public function getPaginatedList(PaginatorOptions $options): Paginator
     {
+        // Doctrine loads the inverse one-to-one d.transaction for every deposit, so join it.
         $query = $this->createQueryBuilder('d')
+            ->leftJoin('d.transaction', 'dt')
+            ->leftJoin('d.entity', 'pm')
+            ->addSelect('dt', 'pm')
             ->orderBy('d.'.$options->getOrder(), $options->getSortDirection());
 
         if ('' !== $options->searchCriteria('amount') && '0' !== $options->searchCriteria('amount')) {

@@ -97,6 +97,34 @@ class TransactionRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param array<int> $storeIds
+     *
+     * @return array<int, float> the balance per store id, 0.0 for a store without transactions
+     */
+    public function getSaldosByStores(array $storeIds): array
+    {
+        if ([] === $storeIds) {
+            return [];
+        }
+
+        /** @var array<array{storeId: int|string, total: numeric-string}> $rows */
+        $rows = $this->createQueryBuilder('t')
+            ->select('IDENTITY(t.store) as storeId, SUM(t.amount) as total')
+            ->andWhere('t.store IN (:storeIds)')
+            ->setParameter('storeIds', $storeIds)
+            ->groupBy('t.store')
+            ->getQuery()
+            ->getResult();
+
+        $result = array_fill_keys($storeIds, 0.0);
+        foreach ($rows as $row) {
+            $result[(int) $row['storeId']] = (float) $row['total'];
+        }
+
+        return $result;
+    }
+
+    /**
      * @return int|mixed|string
      *
      * @throws NoResultException
@@ -372,15 +400,16 @@ class TransactionRepository extends ServiceEntityRepository
     public function checkChargementRequired(): bool
     {
         $now = $this->clock->now();
+        $lastChargementDate = $this->getLastChargementDate();
         $currentYear = (int) $now->format('Y');
-        $lastChargedYear = (int) $this->getLastChargementDate()->format('Y');
+        $lastChargedYear = (int) $lastChargementDate->format('Y');
 
         if ($lastChargedYear < $currentYear) {
             return true;
         }
 
         $currentMonth = (int) $now->format('m');
-        $lastChargedMonth = (int) $this->getLastChargementDate()->format('m');
+        $lastChargedMonth = (int) $lastChargementDate->format('m');
 
         if (12 === $currentMonth && 1 === $lastChargedMonth) {
             return true;

@@ -11,6 +11,7 @@ use App\Helper\Paginator\PaginatorOptions;
 use App\Repository\StoreRepository;
 use App\Repository\TransactionRepository;
 use App\Repository\UserRepository;
+use App\Tests\Factory\StoreFactory;
 use App\Tests\Factory\TransactionFactory;
 use DateTime;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -48,6 +49,24 @@ final class TransactionRepositoryTest extends KernelTestCase
         $saldo = $this->repository->getSaldo($store);
 
         $this->assertNotNull($saldo);
+    }
+
+    public function testGetSaldosByStoresMatchesGetSaldo(): void
+    {
+        $store = $this->getTestStore();
+        $emptyStore = StoreFactory::createOne();
+
+        $result = $this->repository->getSaldosByStores([(int) $store->getId(), (int) $emptyStore->getId()]);
+
+        self::assertSame([
+            (int) $store->getId() => $this->repository->getSaldo($store),
+            (int) $emptyStore->getId() => 0.0,
+        ], $result);
+    }
+
+    public function testGetSaldosByStoresWithEmptyArrayReturnsEmpty(): void
+    {
+        self::assertSame([], $this->repository->getSaldosByStores([]));
     }
 
     public function testGetSaldoAnterior(): void

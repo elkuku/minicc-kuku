@@ -40,7 +40,7 @@ class Index extends BaseController
         return $this->render(
             'users/index.html.twig',
             [
-                'users' => $this->userRepo->findBy($criteria),
+                'users' => $this->userRepo->findByWithStores($criteria),
                 'userActive' => $userActive,
                 'userRole' => $userRole,
                 'roles' => UserRole::cases(),

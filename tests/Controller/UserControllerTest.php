@@ -6,10 +6,14 @@ namespace App\Tests\Controller;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
+use App\Tests\Factory\StoreFactory;
+use App\Tests\Factory\UserFactory;
+use Doctrine\Bundle\DoctrineBundle\DataCollector\DoctrineDataCollector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Profiler\Profile;
 
 final class UserControllerTest extends WebTestCase
 {
@@ -31,6 +35,20 @@ final class UserControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertRouteSame('users_index');
+    }
+
+    public function testUserIndexQueryCountDoesNotGrowWithRows(): void
+    {
+        StoreFactory::createOne(['user' => UserFactory::createOne()]);
+        $queriesBefore = $this->selectQueryCount('/users');
+
+        foreach (UserFactory::createMany(5) as $user) {
+            StoreFactory::createOne(['user' => $user]);
+        }
+
+        $queriesAfter = $this->selectQueryCount('/users');
+
+        self::assertSame($queriesBefore, $queriesAfter);
     }
 
     public function testUserIndexDefaultsToActiveUsers(): void
@@ -220,5 +238,25 @@ final class UserControllerTest extends WebTestCase
         $client->request(Request::METHOD_GET, '/users');
 
         self::assertResponseStatusCodeSame(403);
+    }
+
+    private function selectQueryCount(string $url): int
+    {
+        // The first request of a test runs on the kernel booted for the setup. Measure a later one,
+        // on a rebooted kernel, so every measurement starts the same way.
+        $this->client->request(Request::METHOD_GET, $url);
+        $this->client->enableProfiler();
+        $this->client->request(Request::METHOD_GET, $url);
+        self::assertResponseIsSuccessful();
+
+        $profile = $this->client->getProfile();
+        self::assertInstanceOf(Profile::class, $profile);
+        $collector = $profile->getCollector('db');
+        self::assertInstanceOf(DoctrineDataCollector::class, $collector);
+
+        return count(array_filter(
+            $collector->getQueries()['default'] ?? [],
+            static fn (array $query): bool => str_starts_with((string) $query['sql'], 'SELECT'),
+        ));
     }
 }
