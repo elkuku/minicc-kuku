@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Helper;
 
 use App\Helper\Paginator\PaginatorTrait;
+use Iterator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -92,5 +94,28 @@ final class PaginatorTraitTest extends TestCase
         $this->assertSame(3, $options->getPage());
         $this->assertSame('date', $options->getOrder());
         $this->assertSame(['store' => '5'], $options->getCriteria());
+    }
+
+    #[DataProvider('outOfRangeProvider')]
+    public function testPageAndLimitAreKeptInRange(string $page, string $limit, int $expectedPage, int $expectedLimit): void
+    {
+        $request = Request::create('/test', Request::METHOD_GET, [
+            'paginatorOptions' => ['page' => $page, 'limit' => $limit],
+        ]);
+        $options = $this->getPaginatorOptions($request, 10);
+
+        $this->assertSame($expectedPage, $options->getPage());
+        $this->assertSame($expectedLimit, $options->getLimit());
+    }
+
+    /**
+     * @return Iterator<string, array{string, string, int, int}>
+     */
+    public static function outOfRangeProvider(): Iterator
+    {
+        yield 'negative page' => ['-1', '10', 1, 10];
+        yield 'negative limit' => ['1', '-5', 1, 1];
+        yield 'limit above the largest option' => ['1', '100000', 1, 100];
+        yield 'largest limit option' => ['2', '100', 2, 100];
     }
 }

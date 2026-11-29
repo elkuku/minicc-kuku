@@ -21,14 +21,16 @@ trait PaginatorTrait
         /** @var array{page?: string, limit?: string, order?: string, orderDir?: string, criteria?: array<string, string>} $options */
         $options = $this->getPaginatorOptionsBag($request)->all('paginatorOptions');
 
+        // A page or limit below 1 makes a negative OFFSET or LIMIT, which the database rejects.
+        // 100 is the largest option of the limit dropdown.
         return new PaginatorOptions()
             ->setPage(
                 isset($options['page']) && $options['page']
-                    ? (int) $options['page'] : 1
+                    ? max(1, (int) $options['page']) : 1
             )
             ->setLimit(
                 isset($options['limit']) && $options['limit']
-                    ? (int) $options['limit'] : $listLimit
+                    ? min(100, max(1, (int) $options['limit'])) : $listLimit
             )
             ->setOrder(
                 isset($options['order']) && $options['order']

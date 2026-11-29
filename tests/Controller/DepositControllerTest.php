@@ -10,6 +10,7 @@ use App\Repository\DepositRepository;
 use App\Repository\UserRepository;
 use App\Tests\Factory\DepositFactory;
 use Doctrine\Bundle\DoctrineBundle\DataCollector\DoctrineDataCollector;
+use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -40,6 +41,23 @@ final class DepositControllerTest extends WebTestCase
         $queriesForSixRows = $this->selectQueryCount('/deposits');
 
         self::assertSame($queriesForOneRow, $queriesForSixRows);
+    }
+
+    #[DataProvider('outOfRangePaginatorOptionsProvider')]
+    public function testDepositIndexAcceptsOutOfRangePageAndLimit(string $option, string $value): void
+    {
+        $this->client->request(Request::METHOD_GET, '/deposits', ['paginatorOptions' => [$option => $value]]);
+
+        self::assertResponseIsSuccessful();
+    }
+
+    /**
+     * @return Iterator<string, array{string, string}>
+     */
+    public static function outOfRangePaginatorOptionsProvider(): Iterator
+    {
+        yield 'negative page' => ['page', '-1'];
+        yield 'negative limit' => ['limit', '-5'];
     }
 
     public function testDepositIndex(): void
