@@ -65,7 +65,7 @@ readonly class BackupManager
         $dbName = ltrim($parts['path'] ?? '', '/');
 
         return match ($dbDriver) {
-            DbDrivers::PostgreSQL => sprintf(
+            DbDrivers::PostgreSQL, DbDrivers::Postgres => sprintf(
                 '%s pg_dump -h %s -p %s -U %s %s',
                 sprintf('PGPASSWORD=%s', escapeshellarg($dbPass)),
                 escapeshellarg($dbHost),

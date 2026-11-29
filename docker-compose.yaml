@@ -1,42 +1,30 @@
 services:
   database:
     ###> doctrine/doctrine-bundle ###
-    # Matches the production server (Plesk, MariaDB 12.3)
-    image: mariadb:12.3
+    image: postgres:${POSTGRES_VERSION:-17}-alpine
     environment:
-      MARIADB_DATABASE: 'main'
-      MARIADB_USER: 'main'
-      MARIADB_PASSWORD: 'main'
-      MARIADB_ROOT_PASSWORD: 'main'
-    ports:
-      - '3306'
-    expose:
-      - '3306'
-    volumes:
-      - mariadb-data:/var/lib/mysql
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
     healthcheck:
-      test: [ "CMD", "healthcheck.sh", "--connect", "--innodb_initialized" ]
-      timeout: 20s
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
+      timeout: 5s
       retries: 5
-    ulimits:
-      nofile:
-        soft: 262144
-        hard: 262144
+      start_period: 60s
+    volumes:
+      - database_data:/var/lib/postgresql/data:rw
   ###< doctrine/doctrine-bundle ###
 
-  pma:
-    image: phpmyadmin
+  adminer:
+    image: adminer:latest
     environment:
-      - PMA_HOST=database
+      ADMINER_DEFAULT_SERVER: database
     ports:
-      - '6080:80'
+      - '6080:8080'
     depends_on:
       - database
 
 volumes:
-  mariadb-data:
-
-
 ###> doctrine/doctrine-bundle ###
   database_data:
 ###< doctrine/doctrine-bundle ###

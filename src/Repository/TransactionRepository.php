@@ -83,21 +83,6 @@ class TransactionRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array<float>
-     */
-    public function getSaldos(): array
-    {
-        /** @var array<float> $result */
-        $result = $this->createQueryBuilder('t')
-            ->select('t as data, SUM(t.amount) AS amount')
-            ->groupBy('t.store')
-            ->getQuery()
-            ->getResult();
-
-        return $result;
-    }
-
-    /**
      * @throws NoResultException
      * @throws NonUniqueResultException
      */
@@ -260,6 +245,9 @@ class TransactionRepository extends ServiceEntityRepository
      */
     public function findByIds(array $ids): array
     {
+        // PostgreSQL rejects a parameter outside the INT range of the id column.
+        $ids = array_filter($ids, static fn (int $id): bool => $id > 0 && $id <= 2_147_483_647);
+
         if ([] === $ids) {
             return [];
         }
@@ -362,7 +350,7 @@ class TransactionRepository extends ServiceEntityRepository
         }
 
         if ($this->hasCriteria($options, 'comment')) {
-            $query->andWhere('t.comment LIKE :searchTerm')
+            $query->andWhere('LOWER(t.comment) LIKE LOWER(:searchTerm)')
                 ->setParameter('searchTerm', '%'.$options->searchCriteria('comment').'%');
         }
     }

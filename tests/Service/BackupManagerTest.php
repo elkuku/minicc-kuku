@@ -105,6 +105,7 @@ final class BackupManagerTest extends TestCase
     public static function databaseUrlProvider(): Iterator
     {
         yield 'postgresql standard' => ['postgresql://u:p@h:5432/db', 'pg_dump'];
+        yield 'postgres scheme from the Symfony CLI' => ['postgres://u:p@h:5432/db?sslmode=disable', 'pg_dump'];
         yield 'mysql standard' => ['mysql://u:p@h:3306/db', 'mysqldump'];
         yield 'mariadb standard' => ['mariadb://u:p@h:3306/db', 'mariadb-dump'];
     }

@@ -26,7 +26,7 @@ final class DbDriversTest extends TestCase
 
     public function testCasesCount(): void
     {
-        $this->assertCount(3, DbDrivers::cases());
+        $this->assertCount(4, DbDrivers::cases());
     }
 
     public function testFromPostgresql(): void

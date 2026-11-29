@@ -11,6 +11,7 @@ use App\Helper\Paginator\PaginatorOptions;
 use App\Repository\StoreRepository;
 use App\Repository\TransactionRepository;
 use App\Repository\UserRepository;
+use App\Tests\Factory\TransactionFactory;
 use DateTime;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -202,6 +203,19 @@ final class TransactionRepositoryTest extends KernelTestCase
         $result = $this->repository->getRawList($options);
 
         $this->assertGreaterThanOrEqual(0, $result->count());
+    }
+
+    public function testGetRawListCommentSearchIgnoresCase(): void
+    {
+        TransactionFactory::createOne(['comment' => 'Pago de AGUA']);
+
+        $options = new PaginatorOptions();
+        $options->setOrder('id');
+        $options->setCriteria(['comment' => 'agua']);
+
+        $result = $this->repository->getRawList($options);
+
+        self::assertSame(1, $result->count());
     }
 
     public function testGetLastRecipeNo(): void
