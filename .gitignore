@@ -34,3 +34,6 @@
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+
+# Written by bin/deploy, read by App\Service\ShaFinder
+/sha.txt
