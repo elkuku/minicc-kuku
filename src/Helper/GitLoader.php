@@ -27,13 +27,13 @@ class GitLoader
             ? file($gitHeadFile, FILE_USE_INCLUDE_PATH) : '';
 
         if (\is_array($stringFromFile)) {
-            // Get the string from the array
-            $firstLine = $stringFromFile[0];
+            $firstLine = trim($stringFromFile[0]);
 
-            // Separate out by the "/" in the string
-            $explodedString = explode('/', $firstLine, 3);
-
-            $branchName = trim($explodedString[2]);
+            // On a branch, HEAD holds "ref: refs/heads/<branch>". On a detached HEAD, e.g. a CI
+            // checkout of a single commit, it holds only the commit hash.
+            $branchName = str_starts_with($firstLine, 'ref: refs/heads/')
+                ? substr($firstLine, \strlen('ref: refs/heads/'))
+                : 'detached at '.substr($firstLine, 0, 7);
         }
 
         return $branchName;

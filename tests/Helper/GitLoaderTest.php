@@ -57,6 +57,18 @@ final class GitLoaderTest extends TestCase
         $this->assertSame('feature/my-feature', $result);
     }
 
+    public function testGetBranchNameHandlesDetachedHead(): void
+    {
+        mkdir($this->tempDir.'/.git', 0o777, true);
+        file_put_contents($this->tempDir.'/.git/HEAD', "220bd48a9e454640cdb698a838666ae1dfdc7c0e\n");
+
+        $gitLoader = new GitLoader($this->tempDir);
+
+        $result = $gitLoader->getBranchName();
+
+        $this->assertSame('detached at 220bd48', $result);
+    }
+
     public function testGetLastCommitMessageReturnsEmptyWhenNoFile(): void
     {
         $gitLoader = new GitLoader($this->tempDir);
