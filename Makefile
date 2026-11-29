@@ -6,7 +6,7 @@ tests:
 	symfony console doctrine:database:create
 	symfony php vendor/bin/phpunit $@
 	vendor/bin/phpstan --memory-limit=2G
-	vendor/bin/rector process src --dry-run
+	vendor/bin/rector process --dry-run
 	vendor/bin/php-cs-fixer check --diff
 tests2: export APP_ENV=test
 tests2:

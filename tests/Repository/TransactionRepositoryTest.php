@@ -215,7 +215,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
         $result = $this->repository->getRawList($options);
 
-        self::assertSame(1, $result->count());
+        self::assertCount(1, $result);
     }
 
     public function testGetLastRecipeNo(): void
