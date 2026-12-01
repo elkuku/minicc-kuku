@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f4f6bf124661488b9f49b184ba744b37",
+    "content-hash": "79323db7cd2f88830fd8b59c898c6684",
     "packages": [
         {
             "name": "composer/semver",
@@ -1504,16 +1504,16 @@
         },
         {
             "name": "elkuku/kuku-sf-system-tools-bundle",
-            "version": "1.7.2",
+            "version": "1.7.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/SFSystemToolsBundle.git",
-                "reference": "95724e3a22dc27dda68237d34cc613b283767015"
+                "reference": "97f96710673313e636c83c4a5a0247c2ee085414"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/SFSystemToolsBundle/zipball/95724e3a22dc27dda68237d34cc613b283767015",
-                "reference": "95724e3a22dc27dda68237d34cc613b283767015",
+                "url": "https://api.github.com/repos/elkuku/SFSystemToolsBundle/zipball/97f96710673313e636c83c4a5a0247c2ee085414",
+                "reference": "97f96710673313e636c83c4a5a0247c2ee085414",
                 "shasum": ""
             },
             "require": {
@@ -1557,10 +1557,10 @@
             "description": "System tools for Symfony",
             "support": {
                 "issues": "https://github.com/elkuku/SFSystemToolsBundle/issues",
-                "source": "https://github.com/elkuku/SFSystemToolsBundle/tree/1.7.2"
+                "source": "https://github.com/elkuku/SFSystemToolsBundle/tree/1.7.3"
             },
-            "time": "2026-11-24T01:28:15+00:00",
-            "published-time": "2026-11-24T01:28:40+00:00"
+            "time": "2026-12-01T22:32:48+00:00",
+            "published-time": "2026-12-01T22:35:56+00:00"
         },
         {
             "name": "firebase/php-jwt",
