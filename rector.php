@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 use Rector\Config\RectorConfig;
 use Rector\Exception\Configuration\InvalidConfigurationException;
 use Rector\PHPUnit\PHPUnit100\Rector\Class_\ParentTestClassConstructorRector;
@@ -43,6 +41,7 @@ try {
             privatization: true,
             rectorPreset: true,
             phpunitCodeQuality: true,
+            doctrineCodeQuality: true,
             symfonyCodeQuality: true,
             symfonyConfigs: true,
         )
