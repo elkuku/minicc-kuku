@@ -5,25 +5,25 @@ declare(strict_types=1);
 namespace App\Helper\Paginator;
 
 use Doctrine\ORM\Query;
-use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
+use Doctrine\ORM\Tools\Pagination\Window;
+use Doctrine\ORM\Tools\Pagination\WindowPage;
 
 trait PaginatorRepoTrait
 {
     /**
-     * @return Paginator<Query>
+     * @return WindowPage<mixed>
      */
     public function paginate(
         Query $dql,
         int $page = 1,
         int $limit = 5,
-    ): Paginator {
-        /** @var Paginator<Query> $paginator */
-        $paginator = new Paginator($dql);
+    ): WindowPage {
+        $paginator = new OffsetPaginator();
 
-        $paginator->getQuery()
-            ->setFirstResult($limit * ($page - 1))
-            ->setMaxResults($limit);
-
-        return $paginator;
+        return $paginator->paginate(
+            $dql,
+            Window::fromPageNumberAndSize(max(1, $page), max(1, $limit))
+        );
     }
 }

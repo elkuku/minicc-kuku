@@ -32,7 +32,7 @@ class Index extends BaseController
         $deposits = $this->depositRepository->getPaginatedList($paginatorOptions);
         $paginatorOptions->setMaxPages(
             (int) ceil(
-                \count($deposits) / $paginatorOptions->getLimit()
+                $deposits->getTotalCount() / $paginatorOptions->getLimit()
             )
         );
 

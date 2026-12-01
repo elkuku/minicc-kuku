@@ -34,7 +34,7 @@ class Index extends BaseController
         $transactions = $this->transactionRepo->getRawList($paginatorOptions);
         $paginatorOptions->setMaxPages(
             (int) ceil(
-                $transactions->count() / $paginatorOptions->getLimit()
+                $transactions->getTotalCount() / $paginatorOptions->getLimit()
             )
         );
 

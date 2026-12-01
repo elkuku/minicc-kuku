@@ -1,15 +1,12 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Repository;
 
 use App\Entity\Deposit;
 use App\Helper\Paginator\PaginatorOptions;
 use App\Helper\Paginator\PaginatorRepoTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\ORM\Query;
-use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\ORM\Tools\Pagination\WindowPage;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -44,9 +41,9 @@ class DepositRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return Paginator<Query>
+     * @return WindowPage<mixed>
      */
-    public function getPaginatedList(PaginatorOptions $options): Paginator
+    public function getPaginatedList(PaginatorOptions $options): WindowPage
     {
         // Doctrine loads the inverse one-to-one d.transaction for every deposit, so join it.
         $query = $this->createQueryBuilder('d')

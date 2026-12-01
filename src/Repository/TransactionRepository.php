@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Repository;
 
 use App\Entity\Store;
@@ -14,9 +12,8 @@ use DateTime;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
-use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
-use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\ORM\Tools\Pagination\WindowPage;
 use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use SortDirection;
@@ -320,9 +317,9 @@ class TransactionRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return Paginator<Query>
+     * @return WindowPage<mixed>
      */
-    public function getRawList(PaginatorOptions $options): Paginator
+    public function getRawList(PaginatorOptions $options): WindowPage
     {
         $criteria = $options->getCriteria();
 
