@@ -37,3 +37,7 @@
 
 # Written by bin/deploy, read by App\Service\ShaFinder
 /sha.txt
+
+# jawira/doctrine-diagram-bundle output
+/er.*
+/class.*

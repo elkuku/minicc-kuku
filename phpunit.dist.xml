@@ -35,6 +35,10 @@
             <file>src/Kernel.php</file>
             <file>src/Story/AppStory.php</file>
         </exclude>
+        <deprecationTrigger>
+            <method>Doctrine\Deprecations\Deprecation::trigger</method>
+            <method>Doctrine\Deprecations\Deprecation::delegateTriggerToBackend</method>
+        </deprecationTrigger>
     </source>
 
     <extensions>
