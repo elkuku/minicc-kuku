@@ -79,12 +79,12 @@ final class StoreTest extends TestCase
     {
         $store = new Store();
 
-        $this->assertEqualsWithDelta(0.0, $store->getValAlq(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(0.0, $store->getValAlq(), \PHP_FLOAT_EPSILON);
 
         $result = $store->setValAlq(500.50);
 
         $this->assertSame($store, $result);
-        $this->assertEqualsWithDelta(500.50, $store->getValAlq(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(500.50, $store->getValAlq(), \PHP_FLOAT_EPSILON);
     }
 
     public function testCntLanfortGetterSetter(): void
@@ -238,7 +238,7 @@ final class StoreTest extends TestCase
         $this->assertNull($store->getId());
         $this->assertSame(0, $store->getUserId());
         $this->assertSame('', $store->getDestination());
-        $this->assertEqualsWithDelta(0.0, $store->getValAlq(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(0.0, $store->getValAlq(), \PHP_FLOAT_EPSILON);
         $this->assertSame(0, $store->getCntLanfort());
         $this->assertSame(0, $store->getCntNeon());
         $this->assertSame(0, $store->getCntSwitch());

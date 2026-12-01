@@ -141,7 +141,7 @@ final class ContractTemplateHelperTest extends TestCase
 
         $result = $this->helper->replaceContent($contract);
 
-        $this->assertSame(sprintf('%s %s %s', $expectedSenor, $expectedElLa, $expectedDelLa), $result);
+        $this->assertSame(\sprintf('%s %s %s', $expectedSenor, $expectedElLa, $expectedDelLa), $result);
     }
 
     /**

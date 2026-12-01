@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Twig\Extension;
 
 use App\Entity\User;
@@ -33,7 +31,7 @@ class TwigExtension
             $thousandsSep
         ) : 0;
 
-        return sprintf(
+        return \sprintf(
             '<span class="%s">%s</span>',
             $price < 0 ? 'amount amount-red' : 'amount',
             $price

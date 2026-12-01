@@ -28,7 +28,7 @@ final class GoogleIdentityAuthenticatorTest extends TestCase
     {
         $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
         $urlGenerator->method('generate')
-            ->willReturnCallback(fn (string $route): string => '/'.$route);
+            ->willReturnCallback(static fn (string $route): string => '/'.$route);
 
         return new GoogleIdentityAuthenticator(
             'fake-google-client-id',
@@ -159,7 +159,7 @@ final class GoogleIdentityAuthenticatorTest extends TestCase
 
         $userRepository = $this->createStub(UserRepository::class);
         $userRepository->method('findOneBy')
-            ->willReturnCallback(function (array $criteria) use ($user): ?User {
+            ->willReturnCallback(static function (array $criteria) use ($user): ?User {
                 if (isset($criteria['googleId']) && 'google-123' === $criteria['googleId']) {
                     return $user;
                 }
@@ -184,7 +184,7 @@ final class GoogleIdentityAuthenticatorTest extends TestCase
 
         $userRepository = $this->createStub(UserRepository::class);
         $userRepository->method('findOneBy')
-            ->willReturnCallback(function (array $criteria) use ($user): ?User {
+            ->willReturnCallback(static function (array $criteria) use ($user): ?User {
                 if (isset($criteria['googleId'])) {
                     return null;
                 }
@@ -292,7 +292,7 @@ final class GoogleIdentityAuthenticatorTest extends TestCase
     {
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')
-            ->willReturnCallback(fn (string $id, array $parameters = []): string => strtr($id, $parameters));
+            ->willReturnCallback(static fn (string $id, array $parameters = []): string => strtr($id, $parameters));
 
         return $translator;
     }
@@ -303,7 +303,7 @@ final class GoogleIdentityAuthenticatorTest extends TestCase
     ): GoogleIdentityAuthenticator {
         $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
         $urlGenerator->method('generate')
-            ->willReturnCallback(fn (string $route): string => '/'.$route);
+            ->willReturnCallback(static fn (string $route): string => '/'.$route);
 
         return new GoogleIdentityAuthenticator(
             'fake-google-client-id',

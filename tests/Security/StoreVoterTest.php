@@ -97,7 +97,7 @@ final class StoreVoterTest extends TestCase
     {
         $security = $this->createStub(Security::class);
         $security->method('isGranted')
-            ->willReturnCallback(fn (string $role): bool => match ($role) {
+            ->willReturnCallback(static fn (string $role): bool => match ($role) {
                 'ROLE_ADMIN' => false,
                 User::ROLES['cashier'] => true,
                 default => false,

@@ -76,7 +76,7 @@ final class PayrollHelperTest extends TestCase
 
         $result = $helper->getData(2024, 3);
 
-        $this->assertEqualsWithDelta(500.0, $result['storeData'][10]['saldoIni'], PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(500.0, $result['storeData'][10]['saldoIni'], \PHP_FLOAT_EPSILON);
         $this->assertSame([100.0, 200.0], $result['storeData'][10]['transactions']);
     }
 

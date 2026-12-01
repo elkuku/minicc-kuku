@@ -14,13 +14,13 @@ final class TaxServiceTest extends TestCase
     public function testGetTaxValue(): void
     {
         $service = new TaxService(12);
-        $this->assertEqualsWithDelta(12.0, $service->getTaxValue(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(12.0, $service->getTaxValue(), \PHP_FLOAT_EPSILON);
     }
 
     public function testGetTaxValueWithDecimal(): void
     {
         $service = new TaxService(12.5);
-        $this->assertEqualsWithDelta(12.5, $service->getTaxValue(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(12.5, $service->getTaxValue(), \PHP_FLOAT_EPSILON);
     }
 
     #[DataProvider('addTaxProvider')]

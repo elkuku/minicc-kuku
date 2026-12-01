@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * Copies all application data from a MariaDB/MySQL database into a PostgreSQL
  * database that already has the schema (run doctrine:migrations:migrate first).
@@ -18,7 +16,7 @@ use Doctrine\DBAL\Tools\DsnParser;
 require dirname(__DIR__).'/vendor/autoload.php';
 
 if (3 !== $argc) {
-    fwrite(STDERR, "Usage: php bin/copy-mariadb-to-postgres.php <source-url> <target-url>\n");
+    fwrite(\STDERR, "Usage: php bin/copy-mariadb-to-postgres.php <source-url> <target-url>\n");
     exit(1);
 }
 

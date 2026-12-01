@@ -37,7 +37,7 @@ class Generate extends BaseController
                 $html,
                 ['encoding' => 'utf-8']
             ),
-            sprintf(
+            \sprintf(
                 'contrato-local-%d-%s.pdf',
                 $contract->getStoreNumber(),
                 $this->clock->now()->format('Y-m-d')

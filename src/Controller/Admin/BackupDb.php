@@ -29,7 +29,7 @@ class BackupDb extends AbstractController
     public function index(): Response
     {
         $date = $this->clock->now()->format('Y-m-d_H-i-s');
-        $backupFile = sys_get_temp_dir().sprintf('/backup_%s.sql', $date);
+        $backupFile = sys_get_temp_dir().\sprintf('/backup_%s.sql', $date);
 
         try {
             $this->backupManager->runBackup($backupFile);

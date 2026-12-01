@@ -34,7 +34,7 @@ class UsersList extends BaseController
 
         return new PdfResponse(
             $this->PdfHelper->getOutputFromHtml($html),
-            sprintf('user-list-%s.pdf', $this->clock->now()->format('Y-m-d'))
+            \sprintf('user-list-%s.pdf', $this->clock->now()->format('Y-m-d'))
         );
     }
 }

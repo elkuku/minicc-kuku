@@ -29,7 +29,7 @@ class UserFullType extends AbstractType
             ->add('isActive')
             ->add('role', EnumType::class, [
                 'class' => UserRole::class,
-                'choice_label' => fn (UserRole $role): string => $role->label(),
+                'choice_label' => static fn (UserRole $role): string => $role->label(),
                 // A missing/unmatched submission must not silently escalate
                 // privilege - fall back to the least-privileged role rather
                 // than crashing (setRole() takes a non-nullable UserRole).

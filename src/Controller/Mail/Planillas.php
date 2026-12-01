@@ -33,12 +33,12 @@ class Planillas extends BaseController
         $now = $this->clock->now();
         $year = (int) $now->format('Y');
         $month = (int) $now->format('m');
-        $fileName = sprintf('payrolls-%d-%s.pdf', $year, $month);
+        $fileName = \sprintf('payrolls-%d-%s.pdf', $year, $month);
         $document = $this->PDFHelper->renderPayrollPdf($year, $month, $this->payrollHelper);
 
         $email = $this->emailHelper->createEmail(
             to: $this->emailHelper->getFrom(),
-            subject: sprintf('Planillas %d-%s', $year, $month)
+            subject: \sprintf('Planillas %d-%s', $year, $month)
         )
             ->html('Attachment: '.$fileName)
             ->attach($document, $fileName);

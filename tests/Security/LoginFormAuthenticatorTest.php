@@ -21,7 +21,7 @@ final class LoginFormAuthenticatorTest extends TestCase
     {
         $router = $this->createStub(RouterInterface::class);
         $router->method('generate')
-            ->willReturnCallback(fn (string $route): string => '/'.$route);
+            ->willReturnCallback(static fn (string $route): string => '/'.$route);
 
         return $router;
     }

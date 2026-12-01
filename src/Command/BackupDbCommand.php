@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Command;
 
 use App\Service\BackupManager;
@@ -29,7 +27,7 @@ class BackupDbCommand
     public function __invoke(OutputInterface $output): int
     {
         $date = $this->clock->now()->format('Y-m-d_H-i-s');
-        $backupFile = sys_get_temp_dir().sprintf('/backup_%s.sql', $date);
+        $backupFile = sys_get_temp_dir().\sprintf('/backup_%s.sql', $date);
 
         $command = $this->backupManager->getBackupCommand().' > '.escapeshellarg($backupFile);
 

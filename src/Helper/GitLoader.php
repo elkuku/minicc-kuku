@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Helper;
 
 use RuntimeException;
@@ -24,7 +22,7 @@ class GitLoader
         $branchName = 'no branch name';
 
         $stringFromFile = file_exists($gitHeadFile)
-            ? file($gitHeadFile, FILE_USE_INCLUDE_PATH) : '';
+            ? file($gitHeadFile, \FILE_USE_INCLUDE_PATH) : '';
 
         if (\is_array($stringFromFile)) {
             $firstLine = trim($stringFromFile[0]);
@@ -43,7 +41,7 @@ class GitLoader
     {
         $gitCommitMessageFile = $this->rootDir.'/.git/COMMIT_EDITMSG';
         $commitMessage = file_exists($gitCommitMessageFile)
-            ? file($gitCommitMessageFile, FILE_USE_INCLUDE_PATH) : '';
+            ? file($gitCommitMessageFile, \FILE_USE_INCLUDE_PATH) : '';
 
         return \is_array($commitMessage) ? trim($commitMessage[0]) : '';
     }
@@ -56,7 +54,7 @@ class GitLoader
         $matches = [];
         $gitLogFile = $this->rootDir.'/.git/logs/HEAD';
         $gitLogs = file_exists($gitLogFile)
-            ? file($gitLogFile, FILE_USE_INCLUDE_PATH) : [];
+            ? file($gitLogFile, \FILE_USE_INCLUDE_PATH) : [];
         $sha = trim(
             (string) $this->execCommand(
                 'cd '.$this->rootDir.' && git rev-parse --short HEAD'

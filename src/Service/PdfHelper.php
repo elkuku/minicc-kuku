@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Service;
 
 use App\Entity\Store;
@@ -40,8 +38,8 @@ readonly class PdfHelper
             $year
         );
 
-        $pages = (int) (count($transactions) / $transactionsPerPage) + 1;
-        $fillers = $transactionsPerPage - (count($transactions) - ($pages - 1)
+        $pages = (int) (\count($transactions) / $transactionsPerPage) + 1;
+        $fillers = $transactionsPerPage - (\count($transactions) - ($pages - 1)
                 * $transactionsPerPage);
 
         for ($i = 1; $i < $fillers; ++$i) {

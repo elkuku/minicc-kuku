@@ -40,7 +40,7 @@ class TransactionTypeType extends AbstractType
                 EnumType::class,
                 [
                     'class' => TransactionType::class,
-                    'choice_label' => fn (
+                    'choice_label' => static fn (
                         TransactionType $choice,
                     ): TranslatableMessage => new TranslatableMessage(
                         $choice->translationKey()
@@ -52,7 +52,7 @@ class TransactionTypeType extends AbstractType
                 EntityType::class,
                 [
                     'class' => Store::class,
-                    'choice_label' => fn (Store $store): string => $store->getId().' - '.$store->getDestination(),
+                    'choice_label' => static fn (Store $store): string => $store->getId().' - '.$store->getDestination(),
                 ]
             )
             ->add(

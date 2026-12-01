@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Deposits;
 
 use App\Controller\BaseController;
@@ -21,7 +19,7 @@ class Lookup extends BaseController
     }
 
     public function __invoke(
-        #[MapQueryParameter(flags: FILTER_NULL_ON_FAILURE)]
+        #[MapQueryParameter(flags: \FILTER_NULL_ON_FAILURE)]
         ?int $id = null,
     ): JsonResponse {
         $deposit = null !== $id ? $this->depositRepository->find($id) : null;

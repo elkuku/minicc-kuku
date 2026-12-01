@@ -24,14 +24,14 @@ final class ContractRepositoryTest extends KernelTestCase
     {
         $contracts = $this->repository->findContracts();
 
-        $this->assertGreaterThanOrEqual(0, count($contracts));
+        $this->assertGreaterThanOrEqual(0, \count($contracts));
     }
 
     public function testFindContractsFilteredByStore(): void
     {
         $contracts = $this->repository->findContracts(1);
 
-        $this->assertGreaterThanOrEqual(0, count($contracts));
+        $this->assertGreaterThanOrEqual(0, \count($contracts));
 
         foreach ($contracts as $contract) {
             $this->assertSame(1, $contract->getStoreNumber());
@@ -44,7 +44,7 @@ final class ContractRepositoryTest extends KernelTestCase
 
         $contracts = $this->repository->findContracts(0, $year);
 
-        $this->assertGreaterThanOrEqual(0, count($contracts));
+        $this->assertGreaterThanOrEqual(0, \count($contracts));
 
         foreach ($contracts as $contract) {
             $this->assertSame($year, (int) $contract->getDate()->format('Y'));
@@ -57,7 +57,7 @@ final class ContractRepositoryTest extends KernelTestCase
 
         $contracts = $this->repository->findContracts(1, $year);
 
-        $this->assertGreaterThanOrEqual(0, count($contracts));
+        $this->assertGreaterThanOrEqual(0, \count($contracts));
 
         foreach ($contracts as $contract) {
             $this->assertSame(1, $contract->getStoreNumber());

@@ -41,7 +41,7 @@ class UsersRucList extends BaseController
                     'enable-local-file-access' => true,
                 ]
             ),
-            sprintf('user-list-%s.pdf', $this->clock->now()->format('Y-m-d'))
+            \sprintf('user-list-%s.pdf', $this->clock->now()->format('Y-m-d'))
         );
     }
 }

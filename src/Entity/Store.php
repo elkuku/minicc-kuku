@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Entity;
 
 use App\Repository\StoreRepository;
@@ -70,7 +68,7 @@ class Store implements Stringable
     #[Override]
     public function __toString(): string
     {
-        return sprintf('%d - %s', $this->id, $this->destination);
+        return \sprintf('%d - %s', $this->id, $this->destination);
     }
 
     public function getId(): ?int
@@ -78,7 +76,7 @@ class Store implements Stringable
         return $this->id;
     }
 
-    public function setId(?int $id): Store
+    public function setId(?int $id): self
     {
         $this->id = $id;
 

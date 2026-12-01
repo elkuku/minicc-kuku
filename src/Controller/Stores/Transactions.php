@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Stores;
 
 use App\Controller\BaseController;
@@ -69,14 +67,14 @@ class Transactions extends BaseController
                     $store,
                     $year
                 ),
-                'headerStr' => json_encode($headers, JSON_THROW_ON_ERROR),
+                'headerStr' => json_encode($headers, \JSON_THROW_ON_ERROR),
                 'monthPayments' => json_encode(
                     array_values($monthPayments),
-                    JSON_THROW_ON_ERROR
+                    \JSON_THROW_ON_ERROR
                 ),
                 'rentalValStr' => json_encode(
                     array_values($rentalValues),
-                    JSON_THROW_ON_ERROR
+                    \JSON_THROW_ON_ERROR
                 ),
                 'store' => $store,
                 'stores' => $this->storeRepository->findAll(),

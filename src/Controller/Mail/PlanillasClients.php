@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Mail;
 
 use App\Controller\BaseController;
@@ -50,7 +48,7 @@ class PlanillasClients extends BaseController
         $now = $this->clock->now();
         $year = (int) $now->format('Y');
         $month = (int) $now->format('m');
-        $fileName = sprintf('planilla-%d-%s.pdf', $year, $month);
+        $fileName = \sprintf('planilla-%d-%s.pdf', $year, $month);
 
         $result = $this->bulkMailService->sendToFilteredStores(
             $this->storeRepository->getActive(),
@@ -60,13 +58,13 @@ class PlanillasClients extends BaseController
 
                 return $this->emailHelper->createTemplatedEmail(
                     to: new Address($store->getUser()?->getEmail() ?? '', $store->getUser()?->getName() ?? ''),
-                    subject: sprintf('Su planilla del local %s (%s - %d)', $store->getId(), $month, $year)
+                    subject: \sprintf('Su planilla del local %s (%s - %d)', $store->getId(), $month, $year)
                 )
                     ->htmlTemplate('email/client-planillas.twig')
                     ->context([
                         'user' => $store->getUser(),
                         'store' => $store,
-                        'factDate' => sprintf('%d-%s-1', $year, $month),
+                        'factDate' => \sprintf('%d-%s-1', $year, $month),
                         'fileName' => $fileName,
                         'payroll' => $this->payrollHelper->getData($year, $month, (int) $store->getId()),
                     ])

@@ -44,7 +44,7 @@ class PaymentsAccountant extends BaseController
         if ([] !== $ids) {
             $email = $this->emailHelper->createTemplatedEmail(
                 to: Address::create($emailAccountant),
-                subject: sprintf('Pagos del MiniCC KuKu - %d / %d', $month, $year)
+                subject: \sprintf('Pagos del MiniCC KuKu - %d / %d', $month, $year)
             )
                 ->htmlTemplate('email/cobros-contador.twig')
                 ->context([

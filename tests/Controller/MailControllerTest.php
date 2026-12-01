@@ -163,7 +163,7 @@ final class MailControllerTest extends WebTestCase
         self::assertEmailCount(1);
         $email = self::getMailerMessage();
         self::assertNotNull($email);
-        self::assertEmailHeaderSame($email, 'Subject', sprintf('Movimientos del local %d ano 2024', $store->getId()));
+        self::assertEmailHeaderSame($email, 'Subject', \sprintf('Movimientos del local %d ano 2024', $store->getId()));
     }
 
     public function testTransactionsClientsRejectsInvalidYear(): void

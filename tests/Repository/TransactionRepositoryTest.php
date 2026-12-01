@@ -40,7 +40,7 @@ final class TransactionRepositoryTest extends KernelTestCase
             $this->assertSame($year, (int) $transaction->getDate()->format('Y'));
         }
 
-        $this->assertGreaterThanOrEqual(0, count($transactions));
+        $this->assertGreaterThanOrEqual(0, \count($transactions));
     }
 
     public function testGetSaldoForStore(): void
@@ -96,7 +96,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
         $payments = $this->repository->findMonthPayments($store, $month, $year);
 
-        $this->assertGreaterThanOrEqual(0, count($payments));
+        $this->assertGreaterThanOrEqual(0, \count($payments));
     }
 
     public function testFindByDate(): void
@@ -106,7 +106,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
         $transactions = $this->repository->findByDate($year, $month);
 
-        $this->assertGreaterThanOrEqual(0, count($transactions));
+        $this->assertGreaterThanOrEqual(0, \count($transactions));
     }
 
     public function testGetPagosPorAno(): void
@@ -115,7 +115,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
         $pagos = $this->repository->getPagosPorAno($year);
 
-        $this->assertGreaterThanOrEqual(0, count($pagos));
+        $this->assertGreaterThanOrEqual(0, \count($pagos));
     }
 
     public function testGetPagosPorAnoReturnsNestedStructure(): void
@@ -283,7 +283,7 @@ final class TransactionRepositoryTest extends KernelTestCase
             $this->assertSame($user->getId(), $transaction->getUser()->getId());
         }
 
-        $this->assertGreaterThanOrEqual(0, count($transactions));
+        $this->assertGreaterThanOrEqual(0, \count($transactions));
     }
 
     public function testFindByIdsReturnsMatchingTransactions(): void
@@ -294,7 +294,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
         $result = $this->repository->findByIds(array_values($ids));
 
-        self::assertCount(count($ids), $result);
+        self::assertCount(\count($ids), $result);
         $returnedIds = array_map(static fn (Transaction $t): ?int => $t->getId(), $result);
         foreach ($ids as $id) {
             self::assertContains($id, $returnedIds);
@@ -304,7 +304,7 @@ final class TransactionRepositoryTest extends KernelTestCase
     public function testFindByIdsReturnsOnlyRequestedIds(): void
     {
         $all = $this->repository->findBy([], limit: 5);
-        if (count($all) < 2) {
+        if (\count($all) < 2) {
             self::markTestSkipped('Need at least 2 transactions in fixtures.');
         }
 
@@ -327,7 +327,7 @@ final class TransactionRepositoryTest extends KernelTestCase
 
     public function testFindByIdsWithNonExistentIdsReturnsEmpty(): void
     {
-        $result = $this->repository->findByIds([PHP_INT_MAX - 1, PHP_INT_MAX]);
+        $result = $this->repository->findByIds([\PHP_INT_MAX - 1, \PHP_INT_MAX]);
 
         self::assertSame([], $result);
     }

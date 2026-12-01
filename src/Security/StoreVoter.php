@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Security;
 
 use App\Entity\Store;
@@ -34,7 +32,7 @@ class StoreVoter extends Voter
     #[Override]
     protected function supports(string $attribute, mixed $subject): bool
     {
-        if (!in_array($attribute, [self::VIEW, self::EDIT, self::EXPORT], true)) {
+        if (!\in_array($attribute, [self::VIEW, self::EDIT, self::EXPORT], true)) {
             return false;
         }
 

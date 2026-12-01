@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Mail;
 
 use App\Controller\BaseController;
@@ -52,7 +50,7 @@ class Transactions extends BaseController
             }
         }
 
-        $fileName = sprintf('movimientos-%d.pdf', $year);
+        $fileName = \sprintf('movimientos-%d.pdf', $year);
         try {
             $attachment = new DataPart(
                 $this->pdf->getOutputFromHtml($htmlPages),

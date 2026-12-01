@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Mail;
 
 use App\Controller\BaseController;
@@ -54,7 +52,7 @@ class TransactionsClients extends BaseController
             $this->storeRepository->getActive(),
             $recipients,
             function (Store $store) use ($year): Email {
-                $fileName = sprintf('movimientos-%s-%d.pdf', $store->getId(), $year);
+                $fileName = \sprintf('movimientos-%s-%d.pdf', $store->getId(), $year);
 
                 $document = $this->PDFHelper->renderTransactionsPdf(
                     $this->PDFHelper->renderTransactionHtml($this->transactionRepository, $store, $year)
@@ -62,7 +60,7 @@ class TransactionsClients extends BaseController
 
                 return $this->emailHelper->createTemplatedEmail(
                     to: new Address((string) $store->getUser()?->getEmail(), (string) $store->getUser()?->getName()),
-                    subject: sprintf('Movimientos del local %s ano %d', $store->getId(), $year)
+                    subject: \sprintf('Movimientos del local %s ano %d', $store->getId(), $year)
                 )
                     ->htmlTemplate('email/client-transactions.twig')
                     ->context([

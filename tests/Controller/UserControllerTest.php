@@ -66,7 +66,7 @@ final class UserControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertRouteSame('users_index');
-        self::assertSelectorExists(sprintf('select[name="user_active"] option[value="%s"][selected]', $value));
+        self::assertSelectorExists(\sprintf('select[name="user_active"] option[value="%s"][selected]', $value));
     }
 
     /**
@@ -254,7 +254,7 @@ final class UserControllerTest extends WebTestCase
         $collector = $profile->getCollector('db');
         self::assertInstanceOf(DoctrineDataCollector::class, $collector);
 
-        return count(array_filter(
+        return \count(array_filter(
             $collector->getQueries()['default'] ?? [],
             static fn (array $query): bool => str_starts_with((string) $query['sql'], 'SELECT'),
         ));

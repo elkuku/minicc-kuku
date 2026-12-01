@@ -12,9 +12,13 @@ $finder = (new PhpCsFixer\Finder())
 ;
 
 return (new PhpCsFixer\Config())
+    ->setRiskyAllowed(true)
     ->setRules([
         '@Symfony' => true,
-        '@PHP8x5Migration' => true,
+        '@Symfony:risky' => true,
+        // Rector's withPhpSets() adds declare(strict_types=1); don't let the two fight
+        'declare_strict_types' => false,
+        '@autoPHPMigration' => true,
         // Import classes like Rector's withImportNames() does, so both tools agree
         'global_namespace_import' => [
             'import_classes' => true,

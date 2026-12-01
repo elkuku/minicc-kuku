@@ -126,7 +126,7 @@ final class ContractControllerTest extends WebTestCase
     public function testContractGeneratePdf(): void
     {
         $binary = $_ENV['WKHTMLTOPDF_PATH'] ?? $_SERVER['WKHTMLTOPDF_PATH'] ?? getenv('WKHTMLTOPDF_PATH');
-        if (!is_string($binary) || !file_exists($binary)) {
+        if (!\is_string($binary) || !file_exists($binary)) {
             self::markTestSkipped('wkhtmltopdf not available');
         }
 
@@ -142,7 +142,7 @@ final class ContractControllerTest extends WebTestCase
         self::assertStringStartsWith('%PDF', $content);
 
         file_put_contents(
-            dirname(__DIR__, 2).'/var/test-contract.pdf',
+            \dirname(__DIR__, 2).'/var/test-contract.pdf',
             $content
         );
     }

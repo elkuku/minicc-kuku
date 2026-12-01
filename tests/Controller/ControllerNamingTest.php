@@ -39,14 +39,14 @@ final class ControllerNamingTest extends KernelTestCase
 
         $it->rewind();
         while ($it->valid()) {
-            if (!$it->isDot() && !in_array($it->getSubPathName(), $this->ignoredFiles, true)) {
+            if (!$it->isDot() && !\in_array($it->getSubPathName(), $this->ignoredFiles, true)) {
                 $failures += $this->checkController($it, $routeLoader);
             }
 
             $it->next();
         }
 
-        $this->assertSame(0, $failures, sprintf("ERROR: %d failures.\n", $failures));
+        $this->assertSame(0, $failures, \sprintf("ERROR: %d failures.\n", $failures));
     }
 
     /**
@@ -62,8 +62,8 @@ final class ControllerNamingTest extends KernelTestCase
         $routerClass = 'App\Controller\\'.$sub.$className;
         $routes = $routeLoader->load($routerClass)->all();
 
-        if (count($routes) > 1) {
-            echo sprintf("Too many routes in %s (%d).\n", $routerClass, count($routes));
+        if (\count($routes) > 1) {
+            echo \sprintf("Too many routes in %s (%d).\n", $routerClass, \count($routes));
 
             return 1;
         }
@@ -79,7 +79,7 @@ final class ControllerNamingTest extends KernelTestCase
         foreach (array_keys($routes) as $name) {
             $expected = strtolower((string) preg_replace('/(?<!^)[A-Z]/', '_$0', $subPath.$className));
             if ($name !== $expected) {
-                echo sprintf("Wrong name for '%s' should be '%s'.\n", $routerClass, $expected);
+                echo \sprintf("Wrong name for '%s' should be '%s'.\n", $routerClass, $expected);
 
                 return 1;
             }

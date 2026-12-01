@@ -271,7 +271,7 @@ final class DepositControllerTest extends WebTestCase
         $collector = $profile->getCollector('db');
         self::assertInstanceOf(DoctrineDataCollector::class, $collector);
 
-        return count(array_filter(
+        return \count(array_filter(
             $collector->getQueries()['default'] ?? [],
             static fn (array $query): bool => str_starts_with((string) $query['sql'], 'SELECT'),
         ));

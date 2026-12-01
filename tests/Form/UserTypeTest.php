@@ -22,7 +22,7 @@ final class UserTypeTest extends TestCase
         $addedFields = [];
         $builder->expects($this->exactly(2))
             ->method('add')
-            ->willReturnCallback(function (string $name, ?string $type = null) use (&$addedFields, $builder): FormBuilderInterface {
+            ->willReturnCallback(static function (string $name, ?string $type = null) use (&$addedFields, $builder): FormBuilderInterface {
                 $addedFields[$name] = $type;
 
                 return $builder;

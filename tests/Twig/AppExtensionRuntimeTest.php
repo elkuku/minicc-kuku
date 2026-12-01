@@ -44,7 +44,7 @@ final class AppExtensionRuntimeTest extends TestCase
 
         $result = $runtime->getValueWithTax(100.0);
 
-        $this->assertEqualsWithDelta(112.0, $result, PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(112.0, $result, \PHP_FLOAT_EPSILON);
     }
 
     public function testGetTaxFromTotal(): void

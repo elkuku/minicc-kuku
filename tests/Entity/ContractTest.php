@@ -73,7 +73,7 @@ final class ContractTest extends TestCase
         $result = $contract->setValAlq(750.25);
 
         $this->assertSame($contract, $result);
-        $this->assertEqualsWithDelta(750.25, $contract->getValAlq(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(750.25, $contract->getValAlq(), \PHP_FLOAT_EPSILON);
     }
 
     public function testValGarantia(): void
@@ -84,7 +84,7 @@ final class ContractTest extends TestCase
         $result = $contract->setValGarantia(1500.00);
 
         $this->assertSame($contract, $result);
-        $this->assertEqualsWithDelta(1500.00, $contract->getValGarantia(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(1500.00, $contract->getValGarantia(), \PHP_FLOAT_EPSILON);
     }
 
     public function testDate(): void

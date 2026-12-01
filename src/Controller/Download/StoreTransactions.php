@@ -34,7 +34,7 @@ class StoreTransactions extends BaseController
             $store,
             $year
         );
-        $filename = sprintf(
+        $filename = \sprintf(
             'movimientos-%d-local-%d-%s.pdf',
             $year,
             $store->getId(),

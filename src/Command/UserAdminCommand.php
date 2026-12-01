@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Command;
 
 use App\Entity\User;
@@ -55,7 +53,7 @@ class UserAdminCommand extends UserAdminBaseCommand
     protected function fillNewUser(UserInterface $user, SymfonyStyle $io): User
     {
         $name = $io->ask('Name', null, static function (mixed $name): string {
-            $name = trim(is_scalar($name) ? (string) $name : '');
+            $name = trim(\is_scalar($name) ? (string) $name : '');
 
             if ('' === $name || mb_strlen($name) > 40) {
                 throw new RuntimeException('The name is required and can have at most 40 characters.');
@@ -67,7 +65,7 @@ class UserAdminCommand extends UserAdminBaseCommand
         $gender = $io->choice('Gender', array_keys(Gender::getChoices()), Gender::other->name);
 
         return $user
-            ->setName(is_string($name) ? $name : '')
-            ->setGender(Gender::from(Gender::getChoices()[is_string($gender) ? $gender : Gender::other->name]));
+            ->setName(\is_string($name) ? $name : '')
+            ->setGender(Gender::from(Gender::getChoices()[\is_string($gender) ? $gender : Gender::other->name]));
     }
 }

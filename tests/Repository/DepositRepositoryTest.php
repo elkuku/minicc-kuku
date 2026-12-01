@@ -53,14 +53,14 @@ final class DepositRepositoryTest extends KernelTestCase
     {
         $results = $this->repository->lookup(123);
 
-        $this->assertGreaterThanOrEqual(0, count($results));
+        $this->assertGreaterThanOrEqual(0, \count($results));
     }
 
     public function testSearch(): void
     {
         $results = $this->repository->search(123);
 
-        $this->assertGreaterThanOrEqual(0, count($results));
+        $this->assertGreaterThanOrEqual(0, \count($results));
     }
 
     public function testHas(): void

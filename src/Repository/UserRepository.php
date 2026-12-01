@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Repository;
 
 use App\Entity\User;
@@ -69,7 +67,7 @@ class UserRepository extends ServiceEntityRepository
             ->addSelect('s');
 
         foreach ($criteria as $field => $value) {
-            $query->andWhere(sprintf('u.%s = :%s', $field, $field))
+            $query->andWhere(\sprintf('u.%s = :%s', $field, $field))
                 ->setParameter($field, $value);
         }
 

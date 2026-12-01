@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Entity;
 
 use App\Enum\UserRole;
@@ -125,7 +123,7 @@ class User implements UserInterface, Stringable
     #[Override]
     public function getUserIdentifier(): string
     {
-        assert('' !== $this->email);
+        \assert('' !== $this->email);
 
         return $this->email;
     }
@@ -141,7 +139,7 @@ class User implements UserInterface, Stringable
         // guarantee every user at least has ROLE_USER
         $roles[] = UserRole::USER->value;
 
-        return \array_unique($roles);
+        return array_unique($roles);
     }
 
     public function getRole(): UserRole

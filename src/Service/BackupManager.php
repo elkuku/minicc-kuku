@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Service;
 
 use App\Enum\DbDrivers;
@@ -65,15 +63,15 @@ readonly class BackupManager
         $dbName = ltrim($parts['path'] ?? '', '/');
 
         return match ($dbDriver) {
-            DbDrivers::PostgreSQL, DbDrivers::Postgres => sprintf(
+            DbDrivers::PostgreSQL, DbDrivers::Postgres => \sprintf(
                 '%s pg_dump -h %s -p %s -U %s %s',
-                sprintf('PGPASSWORD=%s', escapeshellarg($dbPass)),
+                \sprintf('PGPASSWORD=%s', escapeshellarg($dbPass)),
                 escapeshellarg($dbHost),
                 escapeshellarg((string) $dbPort),
                 escapeshellarg($dbUser),
                 escapeshellarg($dbName)
             ),
-            DbDrivers::MySQL => sprintf(
+            DbDrivers::MySQL => \sprintf(
                 'mysqldump --no-tablespaces -h%s -P%s -u%s -p%s %s',
                 escapeshellarg($dbHost),
                 escapeshellarg((string) $dbPort),
@@ -81,7 +79,7 @@ readonly class BackupManager
                 escapeshellarg($dbPass),
                 escapeshellarg($dbName)
             ),
-            DbDrivers::MariaDB => sprintf(
+            DbDrivers::MariaDB => \sprintf(
                 'mariadb-dump --no-tablespaces -h%s -P%s -u%s -p%s %s',
                 escapeshellarg($dbHost),
                 escapeshellarg((string) $dbPort),

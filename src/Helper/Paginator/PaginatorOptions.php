@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Helper\Paginator;
 
 use SortDirection;
@@ -66,7 +64,7 @@ class PaginatorOptions
         $dir = strtoupper($orderDir);
 
         if (false === \in_array($dir, $dirs, true)) {
-            throw new UnexpectedValueException(sprintf('Order dir must be %s', implode(', ', $dirs)));
+            throw new UnexpectedValueException(\sprintf('Order dir must be %s', implode(', ', $dirs)));
         }
 
         $this->orderDir = $orderDir;
@@ -118,7 +116,7 @@ class PaginatorOptions
 
     public function searchCriteria(string $name): string
     {
-        return array_key_exists($name, $this->criteria) ? $this->criteria[$name]
+        return \array_key_exists($name, $this->criteria) ? $this->criteria[$name]
             : '';
     }
 }

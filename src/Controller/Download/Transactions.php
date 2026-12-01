@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller\Download;
 
 use App\Controller\BaseController;
@@ -37,7 +35,7 @@ class Transactions extends BaseController
             }
         }
 
-        $filename = sprintf('movimientos-%d-%s.pdf', $year, $now->format('Y-m-d'));
+        $filename = \sprintf('movimientos-%d-%s.pdf', $year, $now->format('Y-m-d'));
 
         return new PdfResponse($this->pdfHelper->renderTransactionsPdf($htmlPages), $filename);
     }

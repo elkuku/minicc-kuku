@@ -31,9 +31,9 @@ final class UserFullTypeTest extends TestCase
         $builder->method('add')->willReturnSelf();
 
         $addedFields = [];
-        $builder->expects($this->exactly(count($expectedFields)))
+        $builder->expects($this->exactly(\count($expectedFields)))
             ->method('add')
-            ->willReturnCallback(function (string $name) use (&$addedFields, $builder): FormBuilderInterface {
+            ->willReturnCallback(static function (string $name) use (&$addedFields, $builder): FormBuilderInterface {
                 $addedFields[] = $name;
 
                 return $builder;

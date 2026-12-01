@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Service;
 
 use App\Entity\Store;
@@ -30,7 +28,7 @@ class BulkMailService
         $result = new MailBatchResult();
 
         foreach ($stores as $store) {
-            if (!array_key_exists((int) $store->getId(), $recipients) || !$store->getUser()) {
+            if (!\array_key_exists((int) $store->getId(), $recipients) || !$store->getUser()) {
                 continue;
             }
 

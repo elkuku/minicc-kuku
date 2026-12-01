@@ -28,7 +28,7 @@ class Planillas extends BaseController
         $now = $this->clock->now();
         $year = (int) $now->format('Y');
         $month = (int) $now->format('m');
-        $filename = sprintf('payrolls-%d-%d.pdf', $year, $month);
+        $filename = \sprintf('payrolls-%d-%d.pdf', $year, $month);
 
         return new PdfResponse($this->pdfHelper->renderPayrollPdf($year, $month, $this->payrollHelper), $filename);
     }
