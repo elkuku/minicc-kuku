@@ -1,4 +1,11 @@
 parameters:
+	treatPhpDocTypesAsCertain: false
+	# Keep runtime PHPUnit assertions that PHPStan already proves; PHPUnit counts them.
+	ignoreErrors:
+		-
+			identifier: method.alreadyNarrowedType
+		-
+			identifier: staticMethod.alreadyNarrowedType
 	excludePaths:
 		- src/Service/PhpXlsxGenerator.php
 	level: 9

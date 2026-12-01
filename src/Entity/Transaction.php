@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Entity;
 
 use App\Repository\TransactionRepository;
@@ -55,9 +53,6 @@ class Transaction implements JsonSerializable
     #[Column(type: Types::INTEGER, length: 20, nullable: true)]
     private int $document;
 
-    /**
-     * @deprecated
-     */
     #[Column(type: Types::INTEGER, nullable: true)]
     private ?int $depId = null;
 

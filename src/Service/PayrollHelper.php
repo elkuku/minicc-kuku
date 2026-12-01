@@ -21,7 +21,7 @@ class PayrollHelper
     }
 
     /**
-     * @return array{factDate: string, prevDate: string, stores: Store[], storeData: array<int, array{saldoIni: mixed, transactions: Transaction[]}>}
+     * @return array{factDate: string, prevDate: string, stores: Store[], storeData: array<int, array{saldoIni: mixed, transactions: Transaction[]|list<float>}>}
      */
     public function getData(
         int $year,
