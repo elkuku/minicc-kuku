@@ -86,7 +86,7 @@ Dual authentication via `LoginFormAuthenticator` and `GoogleIdentityAuthenticato
 
 ## Code Quality
 
-- **PHPStan Level 8** - Strict type checking enabled
+- **PHPStan Level 9** - Strict type checking enabled
 - **Rector** - Code quality checks (run in dry-run mode via `make tests`)
 - `src/Service/PhpXlsxGenerator.php` is excluded from PHPStan analysis
 
