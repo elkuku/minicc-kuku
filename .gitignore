@@ -41,3 +41,7 @@
 # jawira/doctrine-diagram-bundle output
 /er.*
 /class.*
+
+###> phpstan/phpstan ###
+phpstan.neon
+###< phpstan/phpstan ###
