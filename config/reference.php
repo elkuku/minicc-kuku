@@ -1771,30 +1771,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         deploy_log?: scalar|Param|null, // The log file bin/deploy writes to. // Default: "%kernel.project_dir%/var/log/deploy.log"
  *     },
  * }
- * @psalm-type DoctrineDiagramConfig = array{
- *     er?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/er"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         connection?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     class?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/class"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         em?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     convert?: array{
- *         format?: "puml"|"png"|"svg"|Param, // Default: "svg"
- *         converter?: "auto"|"jar"|"server"|Param, // Default: "auto"
- *         jar?: scalar|Param|null, // Default: null
- *         server?: scalar|Param|null, // Default: "http://www.plantuml.com/plantuml"
- *     },
- * }
  * @psalm-type ZenstruckFoundryConfig = array{
  *     auto_refresh_proxies?: bool|Param|null, // Deprecated: Since 2.0 auto_refresh_proxies defaults to true and this configuration has no effect. // Whether to auto-refresh proxies by default (https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#auto-refresh) // Default: null
  *     enable_auto_refresh_with_lazy_objects?: bool|Param|null, // Enable auto-refresh using PHP 8.4 lazy objects (cannot be enabled if PHP < 8.4). // Default: null
@@ -1838,6 +1814,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     make_story?: array{
  *         default_namespace?: scalar|Param|null, // Default namespace where stories will be created by maker. // Default: "Story"
  *     },
+ * }
+ * @psalm-type KukuDoctrineMermaidConfig = array{
+ *     entity_manager?: scalar|Param|null, // The entity manager to read. Null is the default one. // Default: null
+ *     exclude?: list<scalar|Param|null>,
+ *     title?: scalar|Param|null, // A title above the diagram. // Default: null
+ *     direction?: null|"TB"|"BT"|"LR"|"RL"|Param, // The layout direction. Null lets Mermaid choose (top to bottom). // Default: null
+ *     theme?: null|"default"|"neutral"|"dark"|"forest"|"base"|Param, // The Mermaid theme. Null lets GitHub follow the reader's light or dark mode. // Default: null
+ *     output?: scalar|Param|null, // Where "doctrine:mermaid" writes the diagram. A .md file gets it between its marker comments; null prints it. // Default: null
  * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
@@ -1900,8 +1884,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         ux_icons?: UxIconsConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
+ *         kuku_doctrine_mermaid?: KukuDoctrineMermaidConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1964,7 +1948,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         ux_icons?: UxIconsConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias

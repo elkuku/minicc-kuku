@@ -57,9 +57,9 @@
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
+        "elkuku/doctrine-mermaid-bundle": "^1.0",
         "elkuku/symfony-utils": "^0.6",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "jawira/doctrine-diagram-bundle": "^2.0",
         "phpstan/extension-installer": "^1.2",
         "phpstan/phpstan": "^2",
         "phpstan/phpstan-deprecation-rules": "^2.0",
@@ -144,6 +144,9 @@
             "composer recipes --outdated",
             "echo '**************************'",
             "echo ''"
+        ],
+        "db-diagram": [
+            "symfony console doctrine:mermaid"
         ]
     },
     "conflict": {

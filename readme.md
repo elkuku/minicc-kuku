@@ -3,3 +3,103 @@
  internal...
 
 [status](https://elkuku.github.io/minicc-kuku)
+
+## Database
+
+<!-- doctrine-mermaid:start -->
+```mermaid
+---
+title: "Database"
+---
+erDiagram
+    contract["Contract (contract)"] {
+        integer id PK "generated"
+        integer store_number
+        string(150) inq_nombreapellido
+        string gender "enum Gender"
+        string(11) inq_ci
+        string(50) destination
+        float val_alq
+        float val_garantia
+        date_immutable date
+        integer cnt_lanfort
+        integer cnt_neon
+        integer cnt_switch
+        integer cnt_toma
+        integer cnt_ventana
+        integer cnt_llaves
+        integer cnt_med_agua
+        integer cnt_med_elec
+        string(50) med_electrico
+        string(50) med_agua
+        text(65535) text
+    }
+    deposit["Deposit (deposit)"] {
+        integer id PK "generated"
+        date_immutable date
+        string(150) document
+        decimal(13,2) amount
+        integer entity_id FK "nullable"
+    }
+    payment_method["PaymentMethod (payment_method)"] {
+        integer id PK "generated"
+        string(150) name
+    }
+    store["Store (store)"] {
+        integer id PK "generated"
+        integer user_id FK "nullable"
+        string(50) destination
+        float(10,0) val_alq
+        integer cnt_lanfort
+        integer cnt_neon
+        integer cnt_switch
+        integer cnt_toma
+        integer cnt_ventana
+        integer cnt_llaves
+        integer cnt_med_agua
+        string(50) med_agua
+        integer cnt_med_elec
+        string(50) med_electrico
+    }
+    transaction["Transaction (transaction)"] {
+        integer id PK "generated"
+        string type "enum TransactionType"
+        date_immutable date
+        decimal(13,2) amount
+        integer(20) document "nullable"
+        integer dep_id "nullable"
+        integer recipe_no "nullable"
+        string(255) comment "nullable"
+        integer store_id FK
+        integer user_id FK
+        integer method_id FK
+        integer deposit_id FK, UK "nullable"
+    }
+    user["User (user)"] {
+        integer id PK "generated"
+        string(255) email UK
+        string(40) name
+        string(50) role "enum UserRole"
+        string gender "enum Gender"
+        string(50) inq_ci
+        string(13) inq_ruc "nullable"
+        string(25) telefono "nullable"
+        string(25) telefono2 "nullable"
+        string(255) direccion "nullable"
+        string(100) google_id "nullable"
+        boolean is_active "nullable"
+    }
+    deposit |o--o| transaction : "deposit / transaction"
+    payment_method |o--o{ deposit : "entity"
+    payment_method ||--o{ transaction : "method"
+    store ||--o{ transaction : "store"
+    user |o--o{ store : "user / stores"
+    user ||--o{ transaction : "user"
+```
+<!-- doctrine-mermaid:end -->
+
+After you change an entity, update the diagram with
+
+```shell
+composer db-diagram
+```
