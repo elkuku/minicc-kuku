@@ -8,6 +8,8 @@ $finder = (new PhpCsFixer\Finder())
         'config/reference.php',
         // Third-party code, also excluded from PHPStan and Rector
         'src/Service/PhpXlsxGenerator.php',
+        // Copied from elkuku/symfony-utils by its recipe, keep it identical
+        'bin/maintenance.php',
     ])
 ;
 

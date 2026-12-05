@@ -103,3 +103,19 @@ After you change an entity, update the diagram with
 ```shell
 composer db-diagram
 ```
+
+## Deploy
+
+Update the code on the server, then run `bin/deploy` in the project folder. It turns maintenance mode on before `composer install` and off after the migrations, but only if `bin/console about` succeeds. If maintenance mode was already on from `bin/maintenance`, it stays on.
+
+If a step fails, the deploy stops and the site stays in maintenance mode. Fix the problem and run `bin/deploy` again.
+
+While maintenance mode is on, `public/index.php` answers every request with the static page `templates/maintenance.html` and status 503, except requests from the IP addresses or CIDR ranges given to `on` (e.g. your own, to check the site). Turn it on or off by hand, or show its status:
+
+```shell
+bin/maintenance on [IP|CIDR ...]
+bin/maintenance off
+bin/maintenance status
+```
+
+`bin/deploy`, `bin/maintenance` and `bin/maintenance.php` come from [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils); don't edit them here. After updating that package, get its new scripts with `composer recipes:install elkuku/symfony-utils --force --reset`.
