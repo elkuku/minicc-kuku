@@ -25,6 +25,16 @@ final class LoginFormTest extends WebTestCase
         self::assertSelectorExists('button[type="submit"]');
     }
 
+    public function testLoginPageShowsTheVersion(): void
+    {
+        $client = self::createClient();
+        $crawler = $client->request(Request::METHOD_GET, '/login');
+
+        self::assertResponseIsSuccessful();
+        // The deployed commit, so a deploy can be checked without logging in.
+        self::assertMatchesRegularExpression('/\bv \S+/', $crawler->filter('footer')->text());
+    }
+
     public function testSuccessfulLoginRedirectsToWelcome(): void
     {
         $client = self::createClient();
