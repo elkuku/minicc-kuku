@@ -2,7 +2,8 @@
 
  internal...
 
-[status](https://elkuku.github.io/minicc-kuku)
+Project page: [elkuku.github.io/minicc-kuku](https://elkuku.github.io/minicc-kuku/), with the [code coverage report](https://elkuku.github.io/minicc-kuku/coverage/) of the latest `master`.
+It is published by the GitHub Pages workflow after CI passes on `master`.
 
 ## Database
 
