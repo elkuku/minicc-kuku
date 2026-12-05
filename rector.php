@@ -28,6 +28,11 @@ try {
             ParentTestClassConstructorRector::class => [
                 __DIR__.'/tests/Twig/TwigExtension2Test.php',
             ],
+            // Rector 2.9.3 reports the existing $token parameter as a change.
+            // Remove after the fix https://github.com/rectorphp/rector-src/pull/9170 is released.
+            Rector\Arguments\Rector\ClassMethod\ArgumentAdderRector::class => [
+                __DIR__.'/src/Security/AppUserChecker.php',
+            ],
         ])
 
         ->withSymfonyContainerXml(__DIR__.'/var/cache/dev/App_KernelDevDebugContainer.xml')
