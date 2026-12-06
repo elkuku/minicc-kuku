@@ -16,7 +16,7 @@
         "doctrine/orm": "^3.3",
         "elkuku/intl-numbers-to-words": "1.*",
         "elkuku/kuku-sf-system-tools-bundle": "^1.7",
-        "elkuku/symfony-utils": "^0.8",
+        "elkuku/symfony-utils": "^0.9",
         "google/apiclient": "^2.13",
         "h4cc/wkhtmltopdf-amd64": "^0.12.3",
         "knplabs/knp-snappy": "^1.7.2",
