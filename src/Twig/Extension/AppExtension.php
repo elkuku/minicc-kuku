@@ -40,7 +40,6 @@ class AppExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('getSHA', [AppExtensionRuntime::class, 'getSHA']),
             new TwigFunction('findSystemUsers', [AppExtensionRuntime::class, 'getSystemUsers']),
             new TwigFunction('getCurrentYear', $this->getCurrentYear(...)),
         ];

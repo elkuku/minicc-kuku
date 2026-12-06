@@ -1759,18 +1759,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     ignore_not_found?: bool|Param, // Ignore error when an icon is not found. Set to 'true' to fail silently. // Default: false
  * }
- * @psalm-type KukuSfSystemToolsConfig = array{
- *     expose_sf_version?: bool|Param, // Default: false
- *     expose_php_version?: bool|Param, // Default: false
- *     expose_db_version?: bool|Param, // Adds db_platform and db_version to /system/info/. Needs Doctrine DBAL. // Default: false
- *     expose_last_deploy?: bool|Param, // Adds last_deploy (time and status of the newest run in admin.deploy_log) to /system/info/. // Default: false
- *     admin?: bool|array{ // The About and deploy log pages. They need symfony/twig-bundle and symfony/security-bundle.
- *         enabled?: bool|Param, // Resolved at compile time // Default: false
- *         role?: scalar|Param|null, // The role a user needs to see the pages. // Default: "ROLE_ADMIN"
- *         base_template?: scalar|Param|null, // The template the pages extend. It needs a "title" and a "body" block. // Default: "base.html.twig"
- *         deploy_log?: scalar|Param|null, // The log file bin/deploy writes to. // Default: "%kernel.project_dir%/var/log/deploy.log"
- *     },
- * }
  * @psalm-type ZenstruckFoundryConfig = array{
  *     auto_refresh_proxies?: bool|Param|null, // Deprecated: Since 2.0 auto_refresh_proxies defaults to true and this configuration has no effect. // Whether to auto-refresh proxies by default (https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#auto-refresh) // Default: null
  *     enable_auto_refresh_with_lazy_objects?: bool|Param|null, // Enable auto-refresh using PHP 8.4 lazy objects (cannot be enabled if PHP < 8.4). // Default: null
@@ -1823,6 +1811,18 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     theme?: null|"default"|"neutral"|"dark"|"forest"|"base"|Param, // The Mermaid theme. Null lets GitHub follow the reader's light or dark mode. // Default: null
  *     output?: scalar|Param|null, // Where "doctrine:mermaid" writes the diagram. A .md file gets it between its marker comments; null prints it. // Default: null
  * }
+ * @psalm-type ElkukuSymfonyUtilsConfig = array{
+ *     expose_sf_version?: bool|Param, // Default: false
+ *     expose_php_version?: bool|Param, // Default: false
+ *     expose_db_version?: bool|Param, // Adds db_platform and db_version to /system/info/. Needs Doctrine DBAL. // Default: false
+ *     expose_last_deploy?: bool|Param, // Adds last_deploy (time and status of the newest run in admin.deploy_log) to /system/info/. // Default: false
+ *     admin?: bool|array{ // The About and deploy log pages. They need symfony/twig-bundle and symfony/security-bundle.
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
+ *         role?: scalar|Param|null, // The role a user needs to see the pages. // Default: "ROLE_ADMIN"
+ *         base_template?: scalar|Param|null, // The template the pages extend. It needs a "title" and a "body" block. // Default: "base.html.twig"
+ *         deploy_log?: scalar|Param|null, // The log file bin/deploy writes to. // Default: "%kernel.project_dir%/var/log/deploy.log"
+ *     },
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1851,7 +1851,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     knp_snappy?: KnpSnappyConfig,
  *     twig_component?: TwigComponentConfig,
  *     ux_icons?: UxIconsConfig,
- *     kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *     elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1883,9 +1883,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knp_snappy?: KnpSnappyConfig,
  *         twig_component?: TwigComponentConfig,
  *         ux_icons?: UxIconsConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
  *         kuku_doctrine_mermaid?: KukuDoctrineMermaidConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1915,7 +1915,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knp_snappy?: KnpSnappyConfig,
  *         twig_component?: TwigComponentConfig,
  *         ux_icons?: UxIconsConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1947,8 +1947,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knp_snappy?: KnpSnappyConfig,
  *         twig_component?: TwigComponentConfig,
  *         ux_icons?: UxIconsConfig,
- *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
+ *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

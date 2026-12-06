@@ -35,7 +35,7 @@
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
 
-# Written by bin/deploy, read by App\Service\ShaFinder
+# Written by bin/deploy, read by git_commit() of elkuku/symfony-utils
 /sha.txt
 
 # jawira/doctrine-diagram-bundle output

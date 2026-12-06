@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Twig;
 
 use App\Repository\UserRepository;
-use App\Service\ShaFinder;
 use App\Service\TaxService;
 use App\Twig\Runtime\AppExtensionRuntime;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -19,7 +18,6 @@ final class TwigExtensionRuntimeTest extends WebTestCase
         self::createClient();
         $this->twigExtensionRuntime = new AppExtensionRuntime(
             $this->createStub(UserRepository::class),
-            $this->createStub(ShaFinder::class),
             new TaxService(12),
         );
     }

@@ -6,7 +6,6 @@ namespace App\Tests\Twig;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
-use App\Service\ShaFinder;
 use App\Service\TaxService;
 use App\Twig\Runtime\AppExtensionRuntime;
 use PHPUnit\Framework\TestCase;
@@ -24,7 +23,6 @@ final class AppExtensionRuntimeTest extends TestCase
 
         $runtime = new AppExtensionRuntime(
             $userRepository,
-            $this->createStub(ShaFinder::class),
             new TaxService(12.0),
         );
 
@@ -38,7 +36,6 @@ final class AppExtensionRuntimeTest extends TestCase
     {
         $runtime = new AppExtensionRuntime(
             $this->createStub(UserRepository::class),
-            $this->createStub(ShaFinder::class),
             new TaxService(12.0),
         );
 
@@ -51,27 +48,11 @@ final class AppExtensionRuntimeTest extends TestCase
     {
         $runtime = new AppExtensionRuntime(
             $this->createStub(UserRepository::class),
-            $this->createStub(ShaFinder::class),
             new TaxService(12.0),
         );
 
         $result = $runtime->getTaxFromTotal(112.0);
 
         $this->assertEqualsWithDelta(12.0, $result, 0.01);
-    }
-
-    public function testGetSHA(): void
-    {
-        $shaFinder = $this->createStub(ShaFinder::class);
-        $shaFinder->method('getSha')
-            ->willReturn('abc1234');
-
-        $runtime = new AppExtensionRuntime(
-            $this->createStub(UserRepository::class),
-            $shaFinder,
-            new TaxService(12.0),
-        );
-
-        $this->assertSame('abc1234', $runtime->getSHA());
     }
 }

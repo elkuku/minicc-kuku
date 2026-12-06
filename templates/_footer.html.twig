@@ -4,7 +4,7 @@
             &copy; 2005 - {{ "now"|date("Y") }} MiniCC KuKu - Atacames
         </div>
         <div class="p-1 ms-auto">
-            v {{ getSHA()[:7] }}
+            {% if git_commit() %}<span title="{{ git_commit_details().subject ?? '' }}">v {{ git_commit()|slice(0, 7) }}</span>{% endif %}
         </div>
         <div class="p-1 ms-auto">
             Made with ❤️ and <a href="https://symfony.com"><twig:ux:icon name="symfony" class="icon24" /> Symfony</a>

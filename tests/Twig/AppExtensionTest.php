@@ -43,7 +43,6 @@ final class AppExtensionTest extends TestCase
         $this->assertNotEmpty($functions);
 
         $functionNames = array_map(static fn (TwigFunction $f): string => $f->getName(), $functions);
-        $this->assertContains('getSHA', $functionNames);
         $this->assertContains('findSystemUsers', $functionNames);
         $this->assertContains('getCurrentYear', $functionNames);
     }

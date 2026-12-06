@@ -17,7 +17,7 @@ return [
     Knp\Bundle\SnappyBundle\KnpSnappyBundle::class => ['all' => true],
     Symfony\UX\TwigComponent\TwigComponentBundle::class => ['all' => true],
     Symfony\UX\Icons\UXIconsBundle::class => ['all' => true],
-    KuKu\SFSystemToolsBundle\KuKuSFSystemToolsBundle::class => ['all' => true],
     Zenstruck\Foundry\ZenstruckFoundryBundle::class => ['dev' => true, 'test' => true],
     KuKu\DoctrineMermaidBundle\KuKuDoctrineMermaidBundle::class => ['dev' => true],
+    Elkuku\SymfonyUtils\ElkukuSymfonyUtilsBundle::class => ['all' => true],
 ];
