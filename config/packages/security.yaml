@@ -23,15 +23,12 @@ security:
             # Re-check the user on every request, so an account disabled mid-session is logged out.
             user_checker_on_refresh: true
 
+            # Sends anonymous users to the login page, whichever logins the environment offers.
             entry_point_path: login
 
+            # The password-less LoginFormAuthenticator is added for dev and test below.
             custom_authenticators:
-                - App\Security\LoginFormAuthenticator
                 - App\Security\GoogleIdentityAuthenticator
-
-            form_login:
-                login_path: login
-                check_path: login
 
             logout:
                 # The POST-only route of SecurityController::logout(), so a link or a prefetch can't log out.
@@ -46,3 +43,15 @@ security:
         ROLE_ADMIN: [ ROLE_ALLOWED_TO_SWITCH, ROLE_CASHIER ]
     #        ROLE_SUPER_ADMIN: [ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
     expose_security_errors: !php/const Symfony\Component\Security\Http\Authentication\ExposeSecurityLevel::All
+
+when@dev:
+    security:
+        firewalls: &form_login_firewalls
+            main:
+                # Signs in as any existing user without a password: never enable it in prod.
+                custom_authenticators:
+                    - App\Security\LoginFormAuthenticator
+
+when@test:
+    security:
+        firewalls: *form_login_firewalls

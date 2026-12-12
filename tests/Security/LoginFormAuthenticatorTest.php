@@ -13,7 +13,6 @@ use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
-use UnexpectedValueException;
 
 final class LoginFormAuthenticatorTest extends TestCase
 {
@@ -28,7 +27,7 @@ final class LoginFormAuthenticatorTest extends TestCase
 
     public function testSupportsReturnsTrueForPostLogin(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $request = Request::create('/login', Request::METHOD_POST);
 
         $this->assertTrue($authenticator->supports($request));
@@ -36,7 +35,7 @@ final class LoginFormAuthenticatorTest extends TestCase
 
     public function testSupportsReturnsFalseForGetLogin(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $request = Request::create('/login', Request::METHOD_GET);
 
         $this->assertFalse($authenticator->supports($request));
@@ -44,31 +43,15 @@ final class LoginFormAuthenticatorTest extends TestCase
 
     public function testSupportsReturnsFalseForOtherPaths(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $request = Request::create('/other', Request::METHOD_POST);
 
         $this->assertFalse($authenticator->supports($request));
     }
 
-    public function testAuthenticateThrowsExceptionInProductionEnv(): void
-    {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'prod');
-        $session = $this->createStub(SessionInterface::class);
-        $request = Request::create('/login', Request::METHOD_POST, [
-            'identifier' => 'user@example.com',
-            '_csrf_token' => 'token123',
-        ]);
-        $request->setSession($session);
-
-        $this->expectException(UnexpectedValueException::class);
-        $this->expectExceptionMessageIsOrContains('GTFO!');
-
-        $authenticator->authenticate($request);
-    }
-
     public function testAuthenticateThrowsExceptionForEmptyIdentifier(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $session = $this->createStub(SessionInterface::class);
         $request = Request::create('/login', Request::METHOD_POST, [
             'identifier' => '',
@@ -82,9 +65,9 @@ final class LoginFormAuthenticatorTest extends TestCase
         $authenticator->authenticate($request);
     }
 
-    public function testAuthenticateReturnsPassportInTestEnv(): void
+    public function testAuthenticateReturnsPassport(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $session = $this->createStub(SessionInterface::class);
         $request = Request::create('/login', Request::METHOD_POST, [
             'identifier' => 'user@example.com',
@@ -97,24 +80,9 @@ final class LoginFormAuthenticatorTest extends TestCase
         $this->assertSame('user@example.com', $passport->getBadge(UserBadge::class)?->getUserIdentifier());
     }
 
-    public function testAuthenticateWorksInDevEnv(): void
-    {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'dev');
-        $session = $this->createStub(SessionInterface::class);
-        $request = Request::create('/login', Request::METHOD_POST, [
-            'identifier' => 'admin@example.com',
-            '_csrf_token' => 'csrf',
-        ]);
-        $request->setSession($session);
-
-        $passport = $authenticator->authenticate($request);
-
-        $this->assertSame('admin@example.com', $passport->getBadge(UserBadge::class)?->getUserIdentifier());
-    }
-
     public function testOnAuthenticationSuccessRedirectsToWelcome(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $session = $this->createStub(SessionInterface::class);
         $session->method('get')->willReturn(null);
 
@@ -130,7 +98,7 @@ final class LoginFormAuthenticatorTest extends TestCase
 
     public function testOnAuthenticationSuccessRedirectsToTargetPath(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
         $session = $this->createStub(SessionInterface::class);
         $session->method('get')
             ->willReturn('/stores');
@@ -147,7 +115,7 @@ final class LoginFormAuthenticatorTest extends TestCase
 
     public function testGetLoginUrlReturnsLoginRoute(): void
     {
-        $authenticator = new LoginFormAuthenticator($this->createRouter(), 'test');
+        $authenticator = new LoginFormAuthenticator($this->createRouter());
 
         $method = new ReflectionMethod(LoginFormAuthenticator::class, 'getLoginUrl');
 

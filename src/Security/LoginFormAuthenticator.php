@@ -3,7 +3,6 @@
 namespace App\Security;
 
 use Override;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
@@ -17,9 +16,12 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
-use UnexpectedValueException;
 
 /**
+ * Password-less login for development: signs in as any existing user.
+ *
+ * Only registered on the firewall in the dev and test environments, see config/packages/security.yaml.
+ *
  * @see \App\Tests\Security\LoginFormAuthenticatorTest
  */
 class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
@@ -28,19 +30,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
 
     public function __construct(
         private readonly RouterInterface $router,
-        #[Autowire(env: 'APP_ENV')]
-        private readonly string $appEnv,
     ) {
-    }
-
-    #[Override]
-    public function supports(Request $request): bool
-    {
-        if ('/login' !== $request->getPathInfo()) {
-            return false;
-        }
-
-        return $request->isMethod('POST');
     }
 
     #[Override]
@@ -52,10 +42,6 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
     #[Override]
     public function authenticate(Request $request): Passport
     {
-        if (false === \in_array($this->appEnv, ['dev', 'test'], true)) {
-            throw new UnexpectedValueException('GTFO!');
-        }
-
         $credentials = $this->getCredentials($request);
 
         $identifier = $credentials['identifier'];
