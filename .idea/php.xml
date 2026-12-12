@@ -215,6 +215,7 @@
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan-phpunit" />
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan-deprecation-rules" />
       <path value="$PROJECT_DIR$/vendor/elkuku/doctrine-mermaid-bundle" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/version-requirement" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />
