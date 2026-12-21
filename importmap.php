@@ -94,7 +94,7 @@ return [
     'prosemirror-state' => ['version' => '1.4.4'],
     'prosemirror-tables' => ['version' => '1.8.5'],
     'prosemirror-tables/style/tables.min.css' => ['version' => '1.8.5', 'type' => 'css'],
-    'prosemirror-transform' => ['version' => '1.12.8'],
+    'prosemirror-transform' => ['version' => '1.13.0'],
     'prosemirror-view' => ['version' => '1.44.3'],
     'prosemirror-view/style/prosemirror.min.css' => ['version' => '1.44.3', 'type' => 'css'],
     'rope-sequence' => ['version' => '1.3.4'],
