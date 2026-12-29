@@ -52,8 +52,8 @@ readonly class BackupManager
 
         try {
             $dbDriver = DbDrivers::from($scheme);
-        } catch (ValueError) {
-            throw new RuntimeException('Invalid DB driver');
+        } catch (ValueError $e) {
+            throw new RuntimeException('Invalid DB driver', previous: $e);
         }
 
         $dbUser = $parts['user'] ?? '';

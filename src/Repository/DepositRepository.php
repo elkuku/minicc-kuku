@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Deposit;
+use App\Entity\Transaction;
 use App\Helper\Paginator\PaginatorOptions;
 use App\Helper\Paginator\PaginatorRepoTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -83,7 +84,7 @@ class DepositRepository extends ServiceEntityRepository
         }
 
         $query->addSelect(
-            '(SELECT t.id FROM App\Entity\Transaction t WHERE t.depId = d.id) AS tr_id'
+            '(SELECT t.id FROM '.Transaction::class.' t WHERE t.depId = d.id) AS tr_id'
         );
 
         $query = $query->getQuery();
@@ -105,7 +106,7 @@ class DepositRepository extends ServiceEntityRepository
             ->where('d.document LIKE :document')
             ->setParameter('document', '%'.$documentId.'%')
             ->addSelect(
-                '(SELECT t.id FROM App\Entity\Transaction t WHERE t.depId = d.id) AS tr_id'
+                '(SELECT t.id FROM '.Transaction::class.' t WHERE t.depId = d.id) AS tr_id'
             )
             ->setMaxResults(5)
             ->getQuery()
