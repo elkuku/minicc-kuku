@@ -12,6 +12,8 @@ use Doctrine\ORM\Tools\Pagination\WindowPage;
 trait PaginatorRepoTrait
 {
     /**
+     * @param Query<mixed, mixed> $dql
+     *
      * @return WindowPage<mixed>
      */
     public function paginate(

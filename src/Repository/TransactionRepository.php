@@ -104,7 +104,6 @@ class TransactionRepository extends ServiceEntityRepository
             return [];
         }
 
-        /** @var array<array{storeId: int|string, total: numeric-string}> $rows */
         $rows = $this->createQueryBuilder('t')
             ->select('IDENTITY(t.store) as storeId, SUM(t.amount) as total')
             ->andWhere('t.store IN (:storeIds)')
@@ -115,7 +114,7 @@ class TransactionRepository extends ServiceEntityRepository
 
         $result = array_fill_keys($storeIds, 0.0);
         foreach ($rows as $row) {
-            $result[(int) $row['storeId']] = (float) $row['total'];
+            $result[$row['storeId']] = (float) $row['total'];
         }
 
         return $result;
@@ -165,7 +164,6 @@ class TransactionRepository extends ServiceEntityRepository
             return [];
         }
 
-        /** @var array<array{storeId: string, total: mixed}> $rows */
         $rows = $this->createQueryBuilder('t')
             ->select('IDENTITY(t.store) as storeId, SUM(t.amount) as total')
             ->andWhere('t.store IN (:storeIds)')
@@ -178,21 +176,21 @@ class TransactionRepository extends ServiceEntityRepository
 
         $result = [];
         foreach ($rows as $row) {
-            $result[(int) $row['storeId']] = $row['total'];
+            $result[$row['storeId']] = $row['total'];
         }
 
         return $result;
     }
 
     /**
-     * @return array<float>
+     * @return Transaction[]
      */
     public function findMonthPayments(
         Store $store,
         int $month,
         int $year,
     ): array {
-        /** @var array<float> $result */
+        /** @var Transaction[] $result */
         $result = $this->createQueryBuilder('p')
             ->where('p.store = :store')
             ->andWhere('MONTH(p.date) = :month')

@@ -31,6 +31,10 @@ parameters:
 		doctrine: false
 		collections: false
 		phpunit: false
+	doctrine:
+		objectManagerLoader: tests/object-manager.php
+		# New entities start empty; the database still requires these columns
+		allowNullablePropertyForRequiredField: true
 	strictRules:
 		# Tests call assertions as $this->assert...()
 		dynamicCallOnStaticMethod: false

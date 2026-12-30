@@ -97,11 +97,11 @@ class DepositRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return Deposit[]
+     * @return array<array{0: Deposit, tr_id: mixed}>
      */
     public function lookup(int $documentId): array
     {
-        /** @var Deposit[] $result */
+        /** @var array<array{0: Deposit, tr_id: mixed}> $result */
         $result = $this->createQueryBuilder('d')
             ->where('d.document LIKE :document')
             ->setParameter('document', '%'.$documentId.'%')
@@ -116,11 +116,11 @@ class DepositRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array<float>
+     * @return Deposit[]
      */
     public function search(int $documentId): array
     {
-        /** @var array<float> $result */
+        /** @var Deposit[] $result */
         $result = $this->createQueryBuilder('d')
             ->leftJoin('d.transaction', 'tr')
             ->andWhere('d.document LIKE :document')

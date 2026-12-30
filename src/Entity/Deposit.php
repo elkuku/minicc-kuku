@@ -24,7 +24,7 @@ class Deposit
     private ?int $id = null;
 
     #[ManyToOne]
-    private PaymentMethod $entity;
+    private ?PaymentMethod $entity = null;
 
     #[Column(type: Types::DATE_IMMUTABLE, nullable: false)]
     private DateTimeImmutable $date;
@@ -43,7 +43,7 @@ class Deposit
 
     public function getEntity(): PaymentMethod
     {
-        return $this->entity;
+        return $this->entity ?? throw new UnexpectedValueException('The deposit has no payment method!');
     }
 
     public function setEntity(PaymentMethod $entity): static
