@@ -39,7 +39,7 @@ final class ControllerNamingTest extends KernelTestCase
 
         $it->rewind();
         while ($it->valid()) {
-            if (!$it->isDot() && !\in_array($it->getSubPathName(), $this->ignoredFiles, true)) {
+            if (!$it->isDot() && !\in_array($it->getSubPathname(), $this->ignoredFiles, true)) {
                 $failures += $this->checkController($it, $routeLoader);
             }
 

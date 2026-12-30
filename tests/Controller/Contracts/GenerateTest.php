@@ -45,7 +45,7 @@ final class GenerateTest extends TestCase
 
         $response = $controller($contract);
 
-        self::assertStringStartsWith('%PDF', $response->getContent() ?: '');
+        self::assertStringStartsWith('%PDF', (string) $response->getContent());
     }
 
     public function testInvokeFilenameContainsStoreNumberAndDate(): void

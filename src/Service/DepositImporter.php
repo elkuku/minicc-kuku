@@ -30,7 +30,7 @@ readonly class DepositImporter
     public function importFromRequest(Request $request): int
     {
         $entity = $this->paymentMethodRepository->find(PaymentMethodId::BANK->value);
-        if (!$entity) {
+        if (null === $entity) {
             throw new UnexpectedValueException('Invalid entity');
         }
 
@@ -46,7 +46,7 @@ readonly class DepositImporter
             }
 
             if (!str_starts_with(
-                (string) $line->descripcion,
+                $this->text($line->descripcion),
                 'TRANSFERENCIA DIRECTA DE'
             )) {
                 continue;
@@ -54,9 +54,9 @@ readonly class DepositImporter
 
             $deposit = new Deposit();
             $deposit->setEntity($entity)
-                ->setDate(new DateTimeImmutable(str_replace('/', '-', (string) $line->fecha)))
-                ->setDocument($line->{'numero de documento'})
-                ->setAmount($line->credito);
+                ->setDate(new DateTimeImmutable(str_replace('/', '-', $this->text($line->fecha))))
+                ->setDocument($this->text($line->{'numero de documento'}))
+                ->setAmount($this->text($line->credito));
 
             if (false === $this->depositRepository->has($deposit)) {
                 $this->entityManager->persist($deposit);
@@ -67,6 +67,11 @@ readonly class DepositImporter
         $this->entityManager->flush();
 
         return $insertCount;
+    }
+
+    private function text(mixed $value): string
+    {
+        return \is_scalar($value) ? (string) $value : '';
     }
 
     private function getCsvDataFromRequest(Request $request): CsvObject
@@ -82,7 +87,7 @@ readonly class DepositImporter
         }
 
         $contents = file($path);
-        if (!$contents) {
+        if (false === $contents || [] === $contents) {
             throw new RuntimeException('Cannot read CSV file.');
         }
 

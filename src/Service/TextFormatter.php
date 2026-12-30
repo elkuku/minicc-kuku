@@ -13,7 +13,7 @@ class TextFormatter
     {
         $ruc = '?';
 
-        if ($user->getInqRuc()) {
+        if (null !== $user->getInqRuc() && '' !== $user->getInqRuc()) {
             $ruc = $user->getInqRuc();
 
             if (13 === \strlen($ruc)) {

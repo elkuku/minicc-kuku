@@ -24,7 +24,7 @@ class TwigExtension
         string $decPoint = '.',
         string $thousandsSep = ',',
     ): string {
-        $price = $number ? number_format(
+        $price = null !== $number && 0.0 !== $number ? number_format(
             $number,
             $decimals,
             $decPoint,

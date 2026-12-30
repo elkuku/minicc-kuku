@@ -69,7 +69,7 @@ final class ContractRepositoryTest extends KernelTestCase
     {
         $template = $this->repository->find(1);
 
-        if (!$template) {
+        if (null === $template) {
             self::markTestSkipped('No contract with ID=1 in test database');
         }
 

@@ -34,7 +34,7 @@ class Delete extends BaseController
 
         $redirect = $this->sanitizeLocalRedirect($payload->view);
 
-        if ($redirect) {
+        if (null !== $redirect && '' !== $redirect) {
             return $this->redirect($redirect);
         }
 

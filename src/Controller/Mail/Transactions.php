@@ -41,7 +41,7 @@ class Transactions extends BaseController
         $htmlPages = [];
         $stores = $this->storeRepository->findAll();
         foreach ($stores as $store) {
-            if ($store->getUserId()) {
+            if (null !== $store->getUserId()) {
                 $htmlPages[] = $this->PDFHelper->renderTransactionHtml(
                     $this->transactionRepository,
                     $store,

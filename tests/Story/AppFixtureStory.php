@@ -84,7 +84,7 @@ final class AppFixtureStory extends Story
             \dirname(__DIR__, 2).'/src/Story/contract-template.html'
         );
 
-        if ($text) {
+        if (false !== $text && '' !== $text) {
             ContractFactory::createOne([
                 'storeNumber' => 1,
                 'inqNombreapellido' => 'Tester',

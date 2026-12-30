@@ -62,6 +62,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
         }
 
         try {
+            /** @var array<string>|false $payload */
             $payload = new Client([
                 'client_id' => $this->oauthGoogleId,
             ])
@@ -70,7 +71,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             throw new CustomUserMessageAuthenticationException(self::INVALID_TOKEN_MESSAGE, [], 0, $throwable);
         }
 
-        if (!$payload) {
+        if (false === $payload) {
             throw new CustomUserMessageAuthenticationException(self::INVALID_TOKEN_MESSAGE);
         }
 
@@ -104,7 +105,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             ]
         );
 
-        if ($user) {
+        if (null !== $user) {
             return $user;
         }
 
@@ -115,7 +116,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             ]
         );
 
-        if ($user) {
+        if (null !== $user) {
             // Store the Google ID so the next sign-in finds the user by it
             $user->setGoogleId($googleUser->getId());
             $this->entityManager->persist($user);
@@ -133,11 +134,9 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
         TokenInterface $token,
         string $firewallName,
     ): RedirectResponse {
-        if ($targetPath = $this->getTargetPath(
-            $request->getSession(),
-            $firewallName
-        )
-        ) {
+        $targetPath = $this->getTargetPath($request->getSession(), $firewallName);
+
+        if (null !== $targetPath) {
             return new RedirectResponse($targetPath);
         }
 

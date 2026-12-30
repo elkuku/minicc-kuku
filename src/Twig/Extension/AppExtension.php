@@ -50,7 +50,7 @@ class AppExtension extends AbstractExtension
      */
     public function invertFilter(int|float $value): int|float
     {
-        return $value ? -$value : 0;
+        return \in_array($value, [0, 0.0], true) ? 0 : -$value;
     }
 
     /**

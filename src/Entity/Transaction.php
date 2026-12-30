@@ -199,7 +199,7 @@ class Transaction implements JsonSerializable
             'store' => $this->store->getId(),
             'user' => $this->user->getId(),
             'type' => $this->type->name,
-            'method' => $this->method->getId() ?: null,
+            'method' => $this->method->getId(),
             'date' => $this->date->format('Y-m-d'),
             'amount' => $this->amount,
             'document' => $this->document,

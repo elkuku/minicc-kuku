@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Tests\Service;
 
 use App\Service\ChartBuilderService;
+use App\Tests\JsonAccess;
 use PHPUnit\Framework\TestCase;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
 final class ChartBuilderServiceTest extends TestCase
 {
+    use JsonAccess;
+
     public function testGetDashboardChartReturnsBarChartWithCorrectData(): void
     {
         $chartBuilder = $this->createStub(ChartBuilderInterface::class);
@@ -27,9 +30,10 @@ final class ChartBuilderServiceTest extends TestCase
 
         $chartData = $chart->getData();
         $this->assertSame($labels, $chartData['labels']);
+        $this->assertIsArray($chartData['datasets']);
         $this->assertCount(1, $chartData['datasets']);
-        $this->assertSame('Revenue', $chartData['datasets'][0]['label']);
-        $this->assertSame($data, $chartData['datasets'][0]['data']);
+        $this->assertSame('Revenue', self::at($chartData, 'datasets', 0, 'label'));
+        $this->assertSame($data, self::at($chartData, 'datasets', 0, 'data'));
     }
 
     public function testGetStoreChartReturnsLineChartWithTwoDatasets(): void
@@ -49,10 +53,11 @@ final class ChartBuilderServiceTest extends TestCase
 
         $chartData = $chart->getData();
         $this->assertSame($labels, $chartData['labels']);
+        $this->assertIsArray($chartData['datasets']);
         $this->assertCount(2, $chartData['datasets']);
-        $this->assertSame('Pagos', $chartData['datasets'][0]['label']);
-        $this->assertSame($payments, $chartData['datasets'][0]['data']);
-        $this->assertSame('Alquiler', $chartData['datasets'][1]['label']);
-        $this->assertSame($rent, $chartData['datasets'][1]['data']);
+        $this->assertSame('Pagos', self::at($chartData, 'datasets', 0, 'label'));
+        $this->assertSame($payments, self::at($chartData, 'datasets', 0, 'data'));
+        $this->assertSame('Alquiler', self::at($chartData, 'datasets', 1, 'label'));
+        $this->assertSame($rent, self::at($chartData, 'datasets', 1, 'data'));
     }
 }

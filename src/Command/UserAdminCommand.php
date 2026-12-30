@@ -9,6 +9,7 @@ use App\Type\Gender;
 use BackedEnum;
 use Doctrine\ORM\EntityManagerInterface;
 use Elkuku\SymfonyUtils\Command\UserAdminBaseCommand;
+use InvalidArgumentException;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -39,19 +40,21 @@ class UserAdminCommand extends UserAdminBaseCommand
         return UserRole::cases();
     }
 
-    /**
-     * @param User $user
-     */
     protected function setRole(UserInterface $user, string $role): User
     {
+        if (!$user instanceof User) {
+            throw new InvalidArgumentException(\sprintf('Expected an instance of "%s", got "%s".', User::class, $user::class));
+        }
+
         return $user->setRole(UserRole::from($role));
     }
 
-    /**
-     * @param User $user
-     */
     protected function fillNewUser(UserInterface $user, SymfonyStyle $io): User
     {
+        if (!$user instanceof User) {
+            throw new InvalidArgumentException(\sprintf('Expected an instance of "%s", got "%s".', User::class, $user::class));
+        }
+
         $name = $io->ask('Name', null, static function (mixed $name): string {
             $name = trim(\is_scalar($name) ? (string) $name : '');
 

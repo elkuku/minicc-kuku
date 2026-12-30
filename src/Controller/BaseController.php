@@ -20,7 +20,7 @@ class BaseController extends AbstractController
      */
     protected function sanitizeLocalRedirect(?string $url): ?string
     {
-        if ($url
+        if (null !== $url && '' !== $url
             && str_starts_with($url, '/')
             && !str_starts_with($url, '//')
             && !str_starts_with($url, '/\\')

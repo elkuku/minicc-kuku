@@ -46,12 +46,12 @@ class CollectRent extends BaseController
 
         $method = $this->paymentMethodRepository->find(PaymentMethodId::BAR->value);
 
-        if (!$method) {
+        if (null === $method) {
             throw new UnexpectedValueException('Invalid payment method.');
         }
 
         foreach ($payload->values as $storeId => $value) {
-            if (!$value) {
+            if ('' === $value || '0' === $value) {
                 continue;
             }
 
@@ -76,13 +76,13 @@ class CollectRent extends BaseController
     ): Transaction {
         $user = $this->userRepository->find($userId);
 
-        if (!$user) {
+        if (null === $user) {
             throw new UnexpectedValueException('Store has no user.');
         }
 
         $store = $this->storeRepository->find($storeId);
 
-        if (!$store) {
+        if (null === $store) {
             throw new UnexpectedValueException('Store does not exist.');
         }
 

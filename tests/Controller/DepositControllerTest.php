@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Repository\DepositRepository;
 use App\Repository\UserRepository;
 use App\Tests\Factory\DepositFactory;
+use App\Tests\JsonAccess;
 use Doctrine\Bundle\DoctrineBundle\DataCollector\DoctrineDataCollector;
 use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -20,6 +21,8 @@ use Symfony\Component\HttpKernel\Profiler\Profile;
 
 final class DepositControllerTest extends WebTestCase
 {
+    use JsonAccess;
+
     private KernelBrowser $client;
 
     protected function setUp(): void
@@ -271,9 +274,12 @@ final class DepositControllerTest extends WebTestCase
         $collector = $profile->getCollector('db');
         self::assertInstanceOf(DoctrineDataCollector::class, $collector);
 
+        $queries = $collector->getQueries()['default'] ?? [];
+        self::assertIsArray($queries);
+
         return \count(array_filter(
-            $collector->getQueries()['default'] ?? [],
-            static fn (array $query): bool => str_starts_with((string) $query['sql'], 'SELECT'),
+            $queries,
+            static fn (mixed $query): bool => str_starts_with(self::textAt($query, 'sql'), 'SELECT'),
         ));
     }
 }

@@ -173,7 +173,7 @@ final class TransactionControllerTest extends WebTestCase
         $transactionRepository = self::getContainer()->get(TransactionRepository::class);
         $transaction = $transactionRepository->findOneBy([]);
 
-        if ($transaction) {
+        if (null !== $transaction) {
             return $transaction;
         }
 

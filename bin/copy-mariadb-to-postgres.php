@@ -15,7 +15,10 @@ use Doctrine\DBAL\Tools\DsnParser;
 
 require dirname(__DIR__).'/vendor/autoload.php';
 
-if (3 !== $argc) {
+/** @var list<string> $arguments */
+$arguments = $_SERVER['argv'] ?? [];
+
+if (3 !== count($arguments)) {
     fwrite(\STDERR, "Usage: php bin/copy-mariadb-to-postgres.php <source-url> <target-url>\n");
     exit(1);
 }
@@ -24,8 +27,8 @@ if (3 !== $argc) {
 $tables = ['payment_method', 'user', 'store', 'contract', 'deposit', 'transaction'];
 
 $parser = new DsnParser(['mysql' => 'pdo_mysql', 'mariadb' => 'pdo_mysql', 'postgres' => 'pdo_pgsql', 'postgresql' => 'pdo_pgsql']);
-$source = DriverManager::getConnection($parser->parse($argv[1]));
-$target = DriverManager::getConnection($parser->parse($argv[2]));
+$source = DriverManager::getConnection($parser->parse($arguments[1]));
+$target = DriverManager::getConnection($parser->parse($arguments[2]));
 
 $quote = static fn (Connection $connection, string $name): string => $connection->quoteSingleIdentifier($name);
 
@@ -51,7 +54,8 @@ $target->transactional(static function (Connection $target) use ($source, $table
             $quote($target, $table),
         ));
 
-        $copied = (int) $target->fetchOne('SELECT COUNT(*) FROM '.$quote($target, $table));
+        $copied = $target->fetchOne('SELECT COUNT(*) FROM '.$quote($target, $table));
+        $copied = is_numeric($copied) ? (int) $copied : 0;
         if ($copied !== count($rows)) {
             throw new RuntimeException(sprintf('%s: %d rows read, %d rows in the target', $table, count($rows), $copied));
         }

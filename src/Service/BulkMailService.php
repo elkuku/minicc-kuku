@@ -28,7 +28,7 @@ class BulkMailService
         $result = new MailBatchResult();
 
         foreach ($stores as $store) {
-            if (!\array_key_exists((int) $store->getId(), $recipients) || !$store->getUser()) {
+            if (!\array_key_exists((int) $store->getId(), $recipients) || null === $store->getUser()) {
                 continue;
             }
 

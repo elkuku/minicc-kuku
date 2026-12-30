@@ -44,7 +44,7 @@ class PayrollHelper
 
         $selectedStores = [];
         foreach ($stores as $store) {
-            if ($storeId && $store->getId() !== $storeId) {
+            if (0 !== $storeId && $store->getId() !== $storeId) {
                 continue;
             }
 

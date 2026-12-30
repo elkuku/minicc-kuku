@@ -54,7 +54,7 @@ class PayDay extends BaseController
         }
 
         foreach ($payments->date as $i => $dateCobro) {
-            if (!$dateCobro) {
+            if ('' === $dateCobro) {
                 continue;
             }
 
@@ -75,19 +75,19 @@ class PayDay extends BaseController
     {
         $store = $this->storeRepository->find((int) ($payments->store[$i] ?? 0));
 
-        if (!$store) {
+        if (null === $store) {
             return null;
         }
 
         $method = $this->paymentMethodRepository->find((int) ($payments->method[$i] ?? 0));
 
-        if (!$method) {
+        if (null === $method) {
             throw new UnexpectedValueException('Invalid payment method.');
         }
 
         $user = $store->getUser();
 
-        if (!$user) {
+        if (null === $user) {
             throw new UnexpectedValueException('Store has no user.');
         }
 

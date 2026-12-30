@@ -85,7 +85,7 @@ final class DepositRepositoryTest extends KernelTestCase
     {
         $deposits = $this->repository->findAll();
 
-        if ($deposits) {
+        if ([] !== $deposits) {
             return $deposits[0];
         }
 

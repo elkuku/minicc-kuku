@@ -23,19 +23,19 @@ trait PaginatorTrait
         // 100 is the largest option of the limit dropdown.
         return new PaginatorOptions()
             ->setPage(
-                isset($options['page']) && $options['page']
+                !\in_array($options['page'] ?? '', ['', '0'], true)
                     ? max(1, (int) $options['page']) : 1
             )
             ->setLimit(
-                isset($options['limit']) && $options['limit']
+                !\in_array($options['limit'] ?? '', ['', '0'], true)
                     ? min(100, max(1, (int) $options['limit'])) : $listLimit
             )
             ->setOrder(
-                isset($options['order']) && $options['order']
+                !\in_array($options['order'] ?? '', ['', '0'], true)
                     ? $options['order'] : 'id'
             )
             ->setOrderDir(
-                isset($options['orderDir']) && $options['orderDir']
+                !\in_array($options['orderDir'] ?? '', ['', '0'], true)
                     ? $options['orderDir'] : 'ASC'
             )
             ->setCriteria($options['criteria'] ?? []);

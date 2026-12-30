@@ -326,7 +326,7 @@ class TransactionRepository extends ServiceEntityRepository
         $query = $this->createQueryBuilder('t')
             ->orderBy('t.'.$options->getOrder(), $options->getSortDirection());
 
-        if (isset($criteria['type']) && $criteria['type']) {
+        if (!\in_array($criteria['type'] ?? '', ['', '0'], true)) {
             $query->where('t.type = :type')
                 ->setParameter('type', (int) $criteria['type']);
         }

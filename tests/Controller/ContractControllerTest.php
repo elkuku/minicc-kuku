@@ -209,7 +209,7 @@ final class ContractControllerTest extends WebTestCase
         $contractRepository = self::getContainer()->get(ContractRepository::class);
         $contract = $contractRepository->findOneBy([]);
 
-        if ($contract) {
+        if (null !== $contract) {
             return $contract;
         }
 

@@ -32,7 +32,7 @@ class Welcome extends BaseController
             'monthsDebt' => [],
             'balances' => [],
         ];
-        if ($user) {
+        if (null !== $user) {
             $stores = $this->storeRepository->getActive();
             $saldos = $this->transactionRepository->getSaldosByStores(
                 array_map(static fn (Store $store): int => (int) $store->getId(), $stores)

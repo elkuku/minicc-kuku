@@ -40,7 +40,7 @@ final class StoreAccessTest extends WebTestCase
             ->findOneBy([
                 'email' => 'user2@example.com',
             ]);
-        if (!$testUser) {
+        if (null === $testUser) {
             throw new UnexpectedValueException('User not found.');
         }
 
@@ -69,7 +69,7 @@ final class StoreAccessTest extends WebTestCase
             ->findOneBy([
                 'email' => 'user1@example.com',
             ]);
-        if (!$testUser) {
+        if (null === $testUser) {
             throw new UnexpectedValueException('User not found.');
         }
 

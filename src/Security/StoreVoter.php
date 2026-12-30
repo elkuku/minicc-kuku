@@ -12,7 +12,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 /**
- * @extends Voter<string, string>
+ * @extends Voter<string, Store>
  *
  * @see \App\Tests\Security\StoreVoterTest
  */
@@ -57,11 +57,8 @@ class StoreVoter extends Voter
             return false;
         }
 
-        /** @var Store $store */
-        $store = $subject;
-
         return match ($attribute) {
-            self::VIEW, self::EXPORT => $this->canView($store, $user),
+            self::VIEW, self::EXPORT => $this->canView($subject, $user),
             self::EDIT => $this->canEdit(),
             default => throw new LogicException('This code should not be reached!'),
         };
