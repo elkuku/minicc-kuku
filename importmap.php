@@ -79,7 +79,7 @@ return [
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'bootstrap' => ['version' => '5.3.9'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
-    'chart.js' => ['version' => '4.6.3'],
+    'chart.js' => ['version' => '4.6.4'],
     'linkifyjs' => ['version' => '4.4.0'],
     'open-iconic/font/css/open-iconic-bootstrap.css' => ['version' => '1.1.1', 'type' => 'css'],
     'orderedmap' => ['version' => '2.1.1'],
